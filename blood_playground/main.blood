@@ -1,3 +1,5 @@
+/// Blood Playground — RJ Business Solutions (https://rickjefferson.com)
+/// Architected by Rick Jefferson | "Knowledge creates options. Systems create freedom."
 namespace playground
 
 pub fn greeting(name: str) -> str {

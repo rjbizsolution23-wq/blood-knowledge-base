@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Zero-dependency CLI to search, inspect, and verify the Blood Knowledge Base."""
+"""Zero-dependency CLI to search, inspect, and verify the Blood Knowledge Base.
+
+Built by Rick Jefferson | RJ Business Solutions (https://rickjefferson.com)
+"""
 
 from __future__ import annotations
 
@@ -64,6 +67,7 @@ def cmd_verify(catalog: dict) -> int:
 
     groups = [
         ("documents", catalog.get("documents", []), "path"),
+        ("assets", catalog.get("assets", []), "path"),
         ("agent_skills", catalog.get("agent_skills", []), "path"),
         ("examples", catalog.get("examples", []), "path"),
         ("brain_stack", catalog.get("brain_stack", []), "path"),

@@ -1,3 +1,11 @@
+<!-- RJ-BRAND-HEADER -->
+<p align="center">
+  <img src="assets/rj_business_solutions_logo.jpg" alt="RJ Business Solutions Logo" width="92" />
+</p>
+<p align="center"><strong>RJ Business Solutions</strong> &bull; <em>Empowering Generational Wealth</em> &bull; Architected by <strong>Rick Jefferson</strong></p>
+
+---
+
 # Blood Compiler Architecture, Tooling, Packages & Benchmarks
 
 Grounded directly in cloned `anomalyco/blood` (`df48e3cd`) and `anomalyco/blood-benchmarks` (`0e90979c`).
@@ -169,3 +177,14 @@ From `repos/blood/.github/SECURITY.md`:
 | **Build cache (`.blood/`)** | Untrusted input hazard | Never reuse a `.blood/` directory from an untrusted repo; delete and let Blood rebuild. |
 | **Windows x86-64 / ARM64** | **Experimental (`0.x`)** | CI self-hosts x86-64; UI/full test suites not re-run since store rewrite. WSL2 recommended for daily dev. |
 | **Telemetry** | Zero phoning home | Sends no usage data. Optional local command log `~/.blood/calls.jsonl` is **off** unless `BLOOD_CALLS` is set. |
+
+---
+
+<!-- RJ-BRAND-FOOTER -->
+<p align="center">
+  <img src="assets/rj_logo.svg" alt="RJ Business Solutions Emblem" width="44" /><br />
+  <strong>RJ Business Solutions</strong> &mdash; <em>Empowering Generational Wealth</em><br />
+  Founder &amp; Architect: <strong>Rick Jefferson</strong> &bull; <a href="mailto:rickjefferson@rickjeffersonsolutions.com">rickjefferson@rickjeffersonsolutions.com</a> &bull; <a href="https://rickjefferson.com">rickjefferson.com</a><br />
+  Mansfield DFW HQ: 99 Regency Pkwy., Suite 305, Mansfield, TX 76063 &bull; (817) 587-4783<br />
+  Brand Palette: Deep Navy <code>#071426</code> &bull; Metallic Gold <code>#C5A059</code> &bull; Cyan Accent <code>#4FD1E0</code>
+</p>

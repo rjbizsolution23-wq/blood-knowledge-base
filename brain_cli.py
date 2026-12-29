@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Command-line interface for the Blood Lang Brain."""
+"""Command-line interface for the Blood Lang Brain.
+
+Built by Rick Jefferson | RJ Business Solutions (https://rickjefferson.com)
+"""
 
 from __future__ import annotations
 

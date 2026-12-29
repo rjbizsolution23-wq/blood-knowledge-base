@@ -1,6 +1,9 @@
 """
 Installer for Blood Lang Brain & Global Agent Intelligence
 ==========================================================
+Built by Rick Jefferson | RJ Business Solutions (https://rickjefferson.com)
+"Empowering Generational Wealth" — "Knowledge creates options. Systems create freedom."
+
 Modes:
   python blood_knowledge_base/install_global.py --local-only
       Builds blood_brain.db strictly inside blood_knowledge_base/.

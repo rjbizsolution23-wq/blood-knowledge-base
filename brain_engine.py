@@ -1,8 +1,11 @@
 """
 Blood Lang Brain Engine — SQLite FTS5 Knowledge Base, Error/Package Lookup & Mastery Tracker
 ============================================================================================
+Built by Rick Jefferson | RJ Business Solutions (https://rickjefferson.com)
+"Empowering Generational Wealth" — "Knowledge creates options. Systems create freedom."
+
 Indexes:
-  - All 7 Blood KB docs (README.md, 01-06_*.md)
+  - All core KB docs (README.md, 01-06_*.md, docs/*.md)
   - Upstream anomalyco/blood docs (AGENTS.md, SKILL.md, references/*, docs/*, SECURITY.md,
     pkg/verify/README.md, bench/wasm/README.md, blood-benchmarks/README.md, METHODOLOGY.md)
   - All .blood examples (examples/ and agent_skills/blood/examples/)
@@ -167,9 +170,13 @@ def _collect_doc_files() -> list[tuple[str, str, Path]]:
             rel = str(path)
         items.append((kind, rel, path))
 
-    # 1. Core KB docs
+    # 1. Core KB docs & founder docs
     for p in sorted(BRAIN_DIR.glob("*.md")):
         add("kb_doc", p)
+    docs_dir = BRAIN_DIR / "docs"
+    if docs_dir.is_dir():
+        for p in sorted(docs_dir.glob("*.md")):
+            add("kb_doc", p)
 
     # 2. Local reference examples
     for p in sorted((BRAIN_DIR / "examples").glob("*.blood")):

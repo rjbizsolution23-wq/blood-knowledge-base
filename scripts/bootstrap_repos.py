@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Bootstrap upstream Blood repositories and rebuild the local SQLite FTS5 Brain DB."""
+"""Bootstrap upstream Blood repositories and rebuild the local SQLite FTS5 Brain DB.
+
+Built by Rick Jefferson | RJ Business Solutions (https://rickjefferson.com)
+"""
 
 from __future__ import annotations
 

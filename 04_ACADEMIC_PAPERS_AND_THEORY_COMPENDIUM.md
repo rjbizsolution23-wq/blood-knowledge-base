@@ -1,3 +1,11 @@
+<!-- RJ-BRAND-HEADER -->
+<p align="center">
+  <img src="assets/rj_business_solutions_logo.jpg" alt="RJ Business Solutions Logo" width="92" />
+</p>
+<p align="center"><strong>RJ Business Solutions</strong> &bull; <em>Empowering Generational Wealth</em> &bull; Architected by <strong>Rick Jefferson</strong></p>
+
+---
+
 # Academic Papers & Computer Science Theory Compendium for Blood
 
 Blood (`anomalyco/blood`) did not invent its ideas in a vacuum — it synthesizes **five decades of programming languages, systems, and verification research** into a single cohesive language designed for fast agentic loops. Every citation below is a real, verified publication (**zero invented ArXiv IDs or DOIs**).
@@ -128,3 +136,14 @@ Because both repositories share the name "Blood" and overlap on terms like "effe
 | **Linearity** | `linear struct`/`enum` + `?Discard` | Linear/affine types |
 | **Compiler** | Self-hosting Blood compiler -> LLVM / Wasm32 | Research compiler |
 | **Verification** | Native `std.Tape` + `pkg/verify` (BFS, liveness, linearizability, DST) | Spec documents (`GRAMMAR.md`, `FORMAL_SEMANTICS.md`, `MEMORY_MODEL.md`) |
+
+---
+
+<!-- RJ-BRAND-FOOTER -->
+<p align="center">
+  <img src="assets/rj_logo.svg" alt="RJ Business Solutions Emblem" width="44" /><br />
+  <strong>RJ Business Solutions</strong> &mdash; <em>Empowering Generational Wealth</em><br />
+  Founder &amp; Architect: <strong>Rick Jefferson</strong> &bull; <a href="mailto:rickjefferson@rickjeffersonsolutions.com">rickjefferson@rickjeffersonsolutions.com</a> &bull; <a href="https://rickjefferson.com">rickjefferson.com</a><br />
+  Mansfield DFW HQ: 99 Regency Pkwy., Suite 305, Mansfield, TX 76063 &bull; (817) 587-4783<br />
+  Brand Palette: Deep Navy <code>#071426</code> &bull; Metallic Gold <code>#C5A059</code> &bull; Cyan Accent <code>#4FD1E0</code>
+</p>

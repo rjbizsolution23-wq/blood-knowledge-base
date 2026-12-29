@@ -1,6 +1,9 @@
 """
 Standalone FastMCP Stdio Server — Blood Lang Brain (8 Tools)
 ============================================================
+Built by Rick Jefferson | RJ Business Solutions (https://rickjefferson.com)
+"Empowering Generational Wealth" — "Knowledge creates options. Systems create freedom."
+
   1. blood_ask             — BM25 FTS5 search across KB, upstream docs, skills & examples
   2. blood_context_pack    — Compact Smart-Zone Markdown briefing pack for any Blood task
   3. blood_lookup_error    — Exact/fuzzy lookup of Blood checker diagnostic codes

@@ -1,3 +1,11 @@
+<!-- RJ-BRAND-HEADER -->
+<p align="center">
+  <img src="assets/rj_business_solutions_logo.jpg" alt="RJ Business Solutions Logo" width="92" />
+</p>
+<p align="center"><strong>RJ Business Solutions</strong> &bull; <em>Empowering Generational Wealth</em> &bull; Architected by <strong>Rick Jefferson</strong></p>
+
+---
+
 # Blood Mastery Curriculum (6-Week / 12-Module Roadmap)
 
 A structured, hands-on engineering roadmap to go from zero to mastering **Blood (`anomalyco/blood`)** — whether writing `.blood` directly or orchestrating AI coding agents with Blood's built-in skill.
@@ -106,3 +114,14 @@ A structured, hands-on engineering roadmap to go from zero to mastering **Blood 
 | **1. `blogfmt` (Pure CLI Tool)** | Structured log/JSON filter using `@derive(cli.Command)`, `std.json.Cursor`, `std.bytes.Bytes`, and `std.SecureMap`. | `@budget(max_heap_allocs: 0)` hot loop, `std.Tape` fuzz run (`--fuzz 30s`), clean `blood check && blood lint`. |
 | **2. `walqueue` (Verified Embedded Queue)** | Durable write-ahead log queue over `std.sys.Fs` + `bsqlite`, with `pkg/verify` state-machine spec (safety + liveness + linearizability). | 100% offline tests under `MemFs` + `Clock.Test`; `Proved` exact model + `verify.breaks` catches 2 planted bugs + Mermaid statechart exported. |
 | **3. `edgecalc-wasm` (Dual Native + Wasm Engine)** | High-throughput CSV/JSON/Regex analytics core exposed both as a native `http.Api` server (loopback-tested; TLS behind Caddy/nginx) and as a freestanding `wasm32-unknown-unknown` `--cdylib` (`--opt z`). | Zero host imports in `.wasm`, pinned SHA-256 parity between native and Wasm outputs, zero `unsafe`, audited `caps`. |
+
+---
+
+<!-- RJ-BRAND-FOOTER -->
+<p align="center">
+  <img src="assets/rj_logo.svg" alt="RJ Business Solutions Emblem" width="44" /><br />
+  <strong>RJ Business Solutions</strong> &mdash; <em>Empowering Generational Wealth</em><br />
+  Founder &amp; Architect: <strong>Rick Jefferson</strong> &bull; <a href="mailto:rickjefferson@rickjeffersonsolutions.com">rickjefferson@rickjeffersonsolutions.com</a> &bull; <a href="https://rickjefferson.com">rickjefferson.com</a><br />
+  Mansfield DFW HQ: 99 Regency Pkwy., Suite 305, Mansfield, TX 76063 &bull; (817) 587-4783<br />
+  Brand Palette: Deep Navy <code>#071426</code> &bull; Metallic Gold <code>#C5A059</code> &bull; Cyan Accent <code>#4FD1E0</code>
+</p>

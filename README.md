@@ -1,4 +1,24 @@
+<!-- RJ-BRAND-HEADER -->
+<div align="center">
+  <img src="assets/blood_kb_hero.svg" alt="Blood Knowledge Base & Lang Brain OS — RJ Business Solutions" width="100%" />
+  <br /><br />
+  <img src="assets/rj_business_solutions_logo.jpg" alt="RJ Business Solutions Logo" width="92" />
+  <p><strong>RJ Business Solutions</strong> &bull; <em>Empowering Generational Wealth</em></p>
+  <p>
+    <img src="https://img.shields.io/badge/Blood-v0.0.25%20Verified-C5A059?style=for-the-badge&labelColor=071426" alt="Blood v0.0.25 Verified" />
+    <img src="https://img.shields.io/badge/Tests-6%2F6%20Passing-4FD1E0?style=for-the-badge&labelColor=071426" alt="Tests 6/6 Passing" />
+    <img src="https://img.shields.io/badge/MCP-8%20FastMCP%20Tools-C5A059?style=for-the-badge&labelColor=071426" alt="MCP 8 FastMCP Tools" />
+    <img src="https://img.shields.io/badge/Papers-15%20Verified%20CS%20Papers-4FD1E0?style=for-the-badge&labelColor=071426" alt="15 Verified CS Papers" />
+    <img src="https://img.shields.io/badge/License-MIT-C5A059?style=for-the-badge&labelColor=071426" alt="MIT License" />
+  </p>
+</div>
+
+---
+
 # Blood Programming Language — Master Knowledge Base, Code & Papers Vault
+
+**Architected & Published by [Rick Jefferson](docs/RICK_JEFFERSON_BIO.md) · [RJ Business Solutions](https://rickjefferson.com)**  
+> *"Knowledge creates options. Systems create freedom."* — **Rick Jefferson**
 
 > **Primary Subject:** **Blood** (`anomalyco/blood` · [blood-lang.org](https://blood-lang.org)) — an open-source, self-hosting, memory-safe systems programming language built by **Anomaly** (the team behind OpenCode), compiling to native machine code and WebAssembly with zero garbage collection, zero lifetime annotations, typed effects (`needs`/`fails`), sub-second incremental checks, and built-in verification.
 >
@@ -85,9 +105,14 @@ Set up Blood from https://github.com/anomalyco/blood and read its skill.
 | [04_ACADEMIC_PAPERS_AND_THEORY_COMPENDIUM.md](04_ACADEMIC_PAPERS_AND_THEORY_COMPENDIUM.md) | Verified peer-reviewed papers, DOIs, and systems theory behind every Blood pillar (MVS, effects/capabilities, incremental builds, PBT/shrinking, model checking, DST, structured concurrency) |
 | [05_BLOOD_MASTERY_CURRICULUM.md](05_BLOOD_MASTERY_CURRICULUM.md) | Structured 6-week / 12-module mastery roadmap with hands-on labs, acceptance criteria, and 3 graduated capstone projects |
 | [06_RESOURCES_AND_ECOSYSTEM_DIRECTORY.md](06_RESOURCES_AND_ECOSYSTEM_DIRECTORY.md) | Complete directory of official repos, docs, skills, editors, benchmark suites, community projects, and companion tools |
-| [catalog.json](catalog.json) | Machine-readable JSON index of all docs, video metadata, cloned repos, packages, academic papers, examples, and mastery modules |
+| [docs/RICK_JEFFERSON_BIO.md](docs/RICK_JEFFERSON_BIO.md) | Official Founder & Architect biography for Rick Jefferson (RJ Business Solutions) |
+| [docs/FOUNDER_DOSSIER.md](docs/FOUNDER_DOSSIER.md) | Executive dossier, technical asset inventory, moat, quickstart & ecosystem cross-sell map |
+| [catalog.json](catalog.json) | Machine-readable JSON index of all docs, branding, video metadata, cloned repos, packages, papers, examples, and mastery modules |
 
 ### Local Folders & Assets
+
+- [`assets/`](assets/) — Official **RJ Business Solutions** brand suite (`blood_kb_hero.svg`, `rj_business_solutions_logo.jpg`, `rj_logo.svg`).
+- [`docs/`](docs/) — Founder biography (`RICK_JEFFERSON_BIO.md`) and executive dossier (`FOUNDER_DOSSIER.md`).
 
 - [`agent_skills/`](agent_skills/) — Local copies of upstream [`AGENTS.md`](agent_skills/AGENTS.md), [`SKILL.md`](agent_skills/blood/SKILL.md), references (`language.md`, `errors.md`, `packages.md`, `traps.md`), and 15+ passing upstream `.blood` examples.
 - [`examples/`](examples/) — 4 clean, idiomatic reference `.blood` programs covering ownership, services/testing, property/model verification, and structured concurrency.
@@ -132,3 +157,27 @@ python scripts/search_kb.py --papers
 - `blood_lookup_package` — First-party package lookup with authority `caps` & `UNAUDITED` flags (116 entries)
 - `blood_list_papers` — All 15 verified peer-reviewed papers & theory essays
 - `blood_get_module` / `blood_log_progress` / `blood_study_status` — Persistent 12-module mastery tracker
+
+---
+
+## Founder & Architect — Rick Jefferson (RJ Business Solutions)
+
+**Rick Jefferson** is a Financial, Technology & Operational Systems Strategist, AI Systems Builder, Credit Expert, Business Consultant, Author, Motivational Speaker, and Founder of **RJ Business Solutions** (*Empowering Generational Wealth*, Mansfield / DFW, Texas).
+
+> *"Knowledge creates options. Systems create freedom."*
+
+- **Full Biography:** [docs/RICK_JEFFERSON_BIO.md](docs/RICK_JEFFERSON_BIO.md)
+- **Founder Dossier:** [docs/FOUNDER_DOSSIER.md](docs/FOUNDER_DOSSIER.md)
+- **Website:** https://rickjefferson.com · **Email:** [rickjefferson@rickjeffersonsolutions.com](mailto:rickjefferson@rickjeffersonsolutions.com) · **Phone:** (817) 587-4783
+- **HQ:** 99 Regency Pkwy., Suite 305, Mansfield, TX 76063 · **GitHub:** [@rjbizsolution23-wq](https://github.com/rjbizsolution23-wq)
+
+---
+
+<!-- RJ-BRAND-FOOTER -->
+<p align="center">
+  <img src="assets/rj_logo.svg" alt="RJ Business Solutions Emblem" width="44" /><br />
+  <strong>RJ Business Solutions</strong> &mdash; <em>Empowering Generational Wealth</em><br />
+  Founder &amp; Architect: <strong>Rick Jefferson</strong> &bull; <a href="mailto:rickjefferson@rickjeffersonsolutions.com">rickjefferson@rickjeffersonsolutions.com</a> &bull; <a href="https://rickjefferson.com">rickjefferson.com</a><br />
+  Mansfield DFW HQ: 99 Regency Pkwy., Suite 305, Mansfield, TX 76063 &bull; (817) 587-4783<br />
+  Brand Palette: Deep Navy <code>#071426</code> &bull; Metallic Gold <code>#C5A059</code> &bull; Cyan Accent <code>#4FD1E0</code>
+</p>

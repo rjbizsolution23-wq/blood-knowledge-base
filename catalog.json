@@ -1,6 +1,23 @@
 {
   "schema_version": 1,
   "name": "Blood Programming Language Knowledge Base",
+  "branding": {
+    "author": "Rick Jefferson",
+    "title": "Financial, Technology & Operational Systems Strategist",
+    "organization": "RJ Business Solutions",
+    "tagline": "Empowering Generational Wealth",
+    "quote": "Knowledge creates options. Systems create freedom.",
+    "website": "https://rickjefferson.com",
+    "email": "rickjefferson@rickjeffersonsolutions.com",
+    "phone": "(817) 587-4783",
+    "hq": "99 Regency Pkwy., Suite 305, Mansfield, TX 76063",
+    "github": "https://github.com/rjbizsolution23-wq",
+    "palette": {
+      "deep_navy": "#071426",
+      "metallic_gold": "#C5A059",
+      "cyan_accent": "#4FD1E0"
+    }
+  },
   "subject": "anomalyco/blood (blood-lang.org) — NOT jkindrix/blood",
   "created_date": "2026-12-27",
   "syntax_snapshot": "v0.0.25",
@@ -81,7 +98,22 @@
       "id": "resources",
       "path": "06_RESOURCES_AND_ECOSYSTEM_DIRECTORY.md",
       "title": "Blood Resources & Ecosystem Directory"
+    },
+    {
+      "id": "rick_jefferson_bio",
+      "path": "docs/RICK_JEFFERSON_BIO.md",
+      "title": "Rick Jefferson — Founder & Architect Biography"
+    },
+    {
+      "id": "founder_dossier",
+      "path": "docs/FOUNDER_DOSSIER.md",
+      "title": "Founder Dossier — Blood Knowledge Base & Lang Brain OS"
     }
+  ],
+  "assets": [
+    { "path": "assets/blood_kb_hero.svg", "role": "1200x320 RJ Business Solutions hero banner SVG" },
+    { "path": "assets/rj_business_solutions_logo.jpg", "role": "Official RJ Business Solutions primary logo" },
+    { "path": "assets/rj_logo.svg", "role": "Official RJ Business Solutions emblem SVG" }
   ],
   "agent_skills": [
     { "path": "agent_skills/AGENTS.md", "role": "Upstream repository agent guidelines" },
