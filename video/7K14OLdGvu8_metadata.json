@@ -1,0 +1,68 @@
+{
+  "id": "7K14OLdGvu8",
+  "title": "AI Agents Just Got a New Programming Language (Blood is INSANE)",
+  "channel": "Igor Kudryk",
+  "uploader": "Igor Kudryk",
+  "upload_date": "20261227",
+  "duration": 804,
+  "duration_string": "13:24",
+  "view_count": 181984,
+  "like_count": 2340,
+  "comment_count": 401,
+  "tags": [
+    "claude code",
+    "agentic engineering",
+    "ai agents",
+    "claude mythos",
+    "claude",
+    "anthropic",
+    "anthropic mythos",
+    "anthropic claude"
+  ],
+  "categories": [
+    "Education"
+  ],
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "What is Blood?",
+      "end_time": 20
+    },
+    {
+      "start_time": 20,
+      "title": "Why AI needs a new language",
+      "end_time": 153
+    },
+    {
+      "start_time": 153,
+      "title": "Why Rust slows AI down",
+      "end_time": 230
+    },
+    {
+      "start_time": 230,
+      "title": "How Blood speeds AI up",
+      "end_time": 317
+    },
+    {
+      "start_time": 317,
+      "title": "Blood live demo",
+      "end_time": 450
+    },
+    {
+      "start_time": 450,
+      "title": "Blood vs Rust",
+      "end_time": 518
+    },
+    {
+      "start_time": 518,
+      "title": "What people built with Blood",
+      "end_time": 660
+    },
+    {
+      "start_time": 660,
+      "title": "Is Blood overhyped?",
+      "end_time": 804
+    }
+  ],
+  "description": "Build your first AI Agent in 60 minutes (for free): https://learnagents.dev/?utm_source=youtube\n\n00:00 What is Blood?\n00:20 Why AI needs a new language\n02:33 Why Rust slows AI down\n03:50 How Blood speeds AI up\n05:17 Blood live demo\n07:30 Blood vs Rust\n08:38 What people built with Blood\n11:00 Is Blood overhyped?"
+}

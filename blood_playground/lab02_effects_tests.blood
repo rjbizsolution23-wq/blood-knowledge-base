@@ -1,0 +1,47 @@
+namespace playground.lab02
+
+@derive(std.Eq, std.Show)
+pub struct BadNumber { raw: str }
+
+pub service ConfigStore default ConfigStore.Live {
+    fn read_raw() -> str
+}
+
+pub layer ConfigStore.Live: ConfigStore needs { std.sys.Fs } {
+    fn read_raw() -> str {
+        std.sys.Fs.read_text("limit.txt") ?? "25"
+    }
+}
+
+pub layer ConfigStore.TrimFallback: ConfigStore needs { ConfigStore } {
+    fn read_raw() -> str {
+        let s = ConfigStore.read_raw().trim()
+        if s.is_empty() { "50" } else { s }
+    }
+    ..
+}
+
+priv fn load_limit() -> u64 needs { ConfigStore } fails { BadNumber } {
+    let raw = ConfigStore.read_raw().trim()
+    try {
+        std.num.parse_u64(raw)?
+    } catch {
+        _ => fail BadNumber { raw }
+    }
+}
+
+test "memfs middleware wiring" {
+    provide { std.sys.MemFs, ConfigStore.Live, ConfigStore.TrimFallback } {
+        std.sys.Fs.write("limit.txt", b"80\n")?
+        assert load_limit()? == 80
+    }
+}
+
+test "fresh clock and stdio capture" {
+    provide { std.sys.Clock.Test, std.sys.Stdio.Capture } {
+        std.sys.Clock.Test.advance(std.time.nanos(10))
+        assert std.sys.Clock.now() == 10
+        std.sys.Stdio.write_out("ok")?
+        assert std.sys.Stdio.Capture.stdout_text()? == "ok"
+    }
+}

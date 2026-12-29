@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "name": "Blood Programming Language Knowledge Base",
+  "subject": "anomalyco/blood (blood-lang.org) — NOT jkindrix/blood",
+  "created_date": "2026-12-27",
+  "syntax_snapshot": "v0.0.25",
+  "source_video": {
+    "id": "7K14OLdGvu8",
+    "url": "https://youtu.be/7K14OLdGvu8",
+    "title": "AI Agents Just Got a New Programming Language (Blood is INSANE)",
+    "channel": "Igor Kudryk",
+    "upload_date": "2026-12-27",
+    "duration_seconds": 804,
+    "duration_string": "13:24",
+    "views_at_capture": 181984,
+    "metadata_file": "video/7K14OLdGvu8_metadata.json",
+    "description_file": "video/7K14OLdGvu8.description",
+    "subtitles_status": "http_429_rate_limited_no_verbatim_transcript",
+    "chapters": [
+      { "time": "00:00", "title": "What is Blood?" },
+      { "time": "00:20", "title": "Why AI needs a new language" },
+      { "time": "02:33", "title": "Why Rust slows AI down" },
+      { "time": "03:50", "title": "How Blood speeds AI up" },
+      { "time": "05:17", "title": "Blood live demo" },
+      { "time": "07:30", "title": "Blood vs Rust" },
+      { "time": "08:38", "title": "What people built with Blood" },
+      { "time": "11:00", "title": "Is Blood overhyped?" }
+    ]
+  },
+  "upstream_repos": [
+    {
+      "name": "anomalyco/blood",
+      "url": "https://github.com/anomalyco/blood",
+      "local_path": "repos/blood",
+      "commit": "df48e3cd24a0ae4413174160f8a1ce361bf79596",
+      "commit_date": "2026-12-27",
+      "license": "MIT"
+    },
+    {
+      "name": "anomalyco/blood-benchmarks",
+      "url": "https://github.com/anomalyco/blood-benchmarks",
+      "local_path": "repos/blood-benchmarks",
+      "commit": "0e90979cd3e180ba52350dc0aea21c9154237f90",
+      "commit_date": "2026-12-23",
+      "pinned_blood_version": "0.0.19",
+      "displayed_receipts": "v0.0.17"
+    }
+  ],
+  "documents": [
+    {
+      "id": "readme",
+      "path": "README.md",
+      "title": "Master Hub & Quick-Start Guide"
+    },
+    {
+      "id": "video_breakdown",
+      "path": "01_VIDEO_BREAKDOWN_7K14OLdGvu8.md",
+      "title": "Video Breakdown: AI Agents Just Got a New Programming Language (Blood is INSANE)"
+    },
+    {
+      "id": "language_ref",
+      "path": "02_LANGUAGE_REFERENCE_AND_SYNTAX.md",
+      "title": "Blood Language Reference & Syntax (v0.0.25 Verified)"
+    },
+    {
+      "id": "compiler_arch",
+      "path": "03_COMPILER_ARCHITECTURE_AND_TOOLING.md",
+      "title": "Compiler Architecture, Tooling, Packages, Benchmarks & Security"
+    },
+    {
+      "id": "papers",
+      "path": "04_ACADEMIC_PAPERS_AND_THEORY_COMPENDIUM.md",
+      "title": "Academic Papers & Computer Science Theory Compendium"
+    },
+    {
+      "id": "curriculum",
+      "path": "05_BLOOD_MASTERY_CURRICULUM.md",
+      "title": "Blood Mastery Curriculum (6-Week / 12-Module Roadmap)"
+    },
+    {
+      "id": "resources",
+      "path": "06_RESOURCES_AND_ECOSYSTEM_DIRECTORY.md",
+      "title": "Blood Resources & Ecosystem Directory"
+    }
+  ],
+  "agent_skills": [
+    { "path": "agent_skills/AGENTS.md", "role": "Upstream repository agent guidelines" },
+    { "path": "agent_skills/blood/SKILL.md", "role": "Primary Blood coding agent skill (v0.0.25)" },
+    { "path": "agent_skills/blood/references/language.md", "role": "Language reference" },
+    { "path": "agent_skills/blood/references/errors.md", "role": "Checker error codes" },
+    { "path": "agent_skills/blood/references/packages.md", "role": "First-party package catalog" },
+    { "path": "agent_skills/blood/references/traps.md", "role": "Traps, refusals, silent-clone ledger" }
+  ],
+  "examples": [
+    { "path": "examples/01_ownership_and_modes.blood", "topic": "Ownership, read/mut/move, Rule 5, Rule 11, Arena" },
+    { "path": "examples/02_services_and_testing.blood", "topic": "service, layer, needs, fails, provide, MemFs, Clock.Test" },
+    { "path": "examples/03_property_and_model_checking.blood", "topic": "std.Tape PBT, shrinking, requires, @overflow(wrap)" },
+    { "path": "examples/04_structured_concurrency.blood", "topic": "std.tasks, all, race, race_ok, Tasks.Deterministic" }
+  ],
+  "brain_stack": [
+    { "path": "brain_engine.py", "role": "SQLite FTS5 BM25 engine, error/package/paper/module DB & context_pack builder" },
+    { "path": "mcp_brain_server.py", "role": "FastMCP stdio server exposing 8 blood_* tools" },
+    { "path": "brain_cli.py", "role": "CLI frontend (blood-brain)" },
+    { "path": "install_global.py", "role": "Idempotent local & global installer (skills, rules, MCP, CLI shims)" },
+    { "path": "mcp_config_snippet.json", "role": "MCP config snippet for blood-lang-brain" },
+    { "path": "scripts/bootstrap_repos.py", "role": "Shallow-clone upstream anomalyco/blood repos and rebuild blood_brain.db" },
+    { "path": "LICENSE", "role": "MIT License" },
+    { "path": ".gitignore", "role": "Git ignore rules for repos/, DB, caches, and raw yt-dlp dump" },
+    { "path": "tests/test_blood_brain.py", "role": "6-test pytest verification suite" }
+  ],
+  "playground": [
+    { "path": "blood_playground/package.blood", "topic": "Playground package manifest" },
+    { "path": "blood_playground/main.blood", "topic": "Entry point & smoke test" },
+    { "path": "blood_playground/lab01_ownership_tests.blood", "topic": "Ownership Lab" },
+    { "path": "blood_playground/lab02_effects_tests.blood", "topic": "Effects & MemFs Lab" },
+    { "path": "blood_playground/lab03_property_tests.blood", "topic": "Property Testing Lab" },
+    { "path": "blood_playground/lab04_concurrency_tests.blood", "topic": "Structured Concurrency Lab" },
+    { "path": "blood_playground/README.md", "topic": "Playground run commands" }
+  ],
+  "academic_papers": [
+    {
+      "pillar": "Mutable Value Semantics",
+      "authors": "Racordon, D., Shabalin, D., Zheng, D., Abrahams, D., & Saeta, B.",
+      "year": 2022,
+      "title": "Implementation Strategies for Mutable Value Semantics",
+      "venue": "Journal of Object Technology (JOT) 21(2): 2:1-11",
+      "doi": "10.5381/jot.2022.21.2.a2"
+    },
+    {
+      "pillar": "Second-Class Closures & Borrows",
+      "authors": "Osvald, L., Essertel, G., Wu, X., Alayon, L. I. G., & Rompf, T.",
+      "year": 2016,
+      "title": "Gentrification Gone Too Far? Affordable 2nd-Class Values for Fun and (Co-)Effect",
+      "venue": "OOPSLA 2016",
+      "doi": null
+    },
+    {
+      "pillar": "Linear Types",
+      "authors": "Wadler, P.",
+      "year": 1990,
+      "title": "Linear Types Can Change the World!",
+      "venue": "IFIP TC 2 Working Conference on Programming Concepts and Methods",
+      "doi": null
+    },
+    {
+      "pillar": "Algebraic Effects & Handlers",
+      "authors": "Plotkin, G., & Pretnar, M.",
+      "year": 2009,
+      "title": "Handlers of Algebraic Effects",
+      "venue": "ESOP 2009 (expanded LMCS 2013)",
+      "doi": null
+    },
+    {
+      "pillar": "Row-Typed Effect Compilation",
+      "authors": "Leijen, D.",
+      "year": 2017,
+      "title": "Type Directed Compilation of Row-Typed Algebraic Effects",
+      "venue": "POPL 2017 (Koka)",
+      "doi": null
+    },
+    {
+      "pillar": "Effects as Capabilities",
+      "authors": "Brachthauser, J. I., Schuster, P., & Ostermann, K.",
+      "year": 2020,
+      "title": "Effects as Capabilities: Effect Handlers and Lightweight Effect Polymorphism",
+      "venue": "OOPSLA 2020 (Effekt)",
+      "doi": null
+    },
+    {
+      "pillar": "Demand-Driven Incremental Computation",
+      "authors": "Hammer, M. A., Khoo, Y. P., Hicks, M., & Foster, J. S.",
+      "year": 2014,
+      "title": "Adapton: Composable, Demand-Driven Incremental Computation",
+      "venue": "PLDI 2014",
+      "doi": null
+    },
+    {
+      "pillar": "Build Systems & Early Cutoff",
+      "authors": "Mokhov, A., Mitchell, N., & Peyton Jones, S.",
+      "year": 2018,
+      "title": "Build Systems a la Carte",
+      "venue": "ICFP 2018",
+      "doi": null
+    },
+    {
+      "pillar": "Property-Based Testing",
+      "authors": "Claessen, K., & Hughes, J.",
+      "year": 2000,
+      "title": "QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs",
+      "venue": "ICFP 2000",
+      "doi": null
+    },
+    {
+      "pillar": "Internal Shrinking (Tape)",
+      "authors": "MacIver, D. R., & Donaldson, A. F.",
+      "year": 2020,
+      "title": "Test-Case Reduction via Test-Case Generation: Insights from the Hypothesis Reducer",
+      "venue": "ECOOP 2020",
+      "doi": null
+    },
+    {
+      "pillar": "Explicit-State Model Checking",
+      "authors": "Holzmann, G. J.",
+      "year": 1997,
+      "title": "The Model Checker SPIN",
+      "venue": "IEEE Transactions on Software Engineering 23(5)",
+      "doi": null
+    },
+    {
+      "pillar": "Linearizability",
+      "authors": "Wing, J. M., & Gong, C.",
+      "year": 1993,
+      "title": "Testing and Verifying Concurrent Objects",
+      "venue": "Journal of Parallel and Distributed Computing 17(1-2)",
+      "doi": null
+    },
+    {
+      "pillar": "Deterministic Simulation Testing",
+      "authors": "Zhou, J., et al.",
+      "year": 2021,
+      "title": "FoundationDB: A Distributed Unbundled Transactional Key Value Store",
+      "venue": "SIGMOD 2021",
+      "doi": null
+    },
+    {
+      "pillar": "Swarm Testing",
+      "authors": "Groce, A., Zhang, C., Eide, E., Chen, Y., & Regehr, J.",
+      "year": 2012,
+      "title": "Swarm Testing",
+      "venue": "ISSTA 2012",
+      "doi": null
+    },
+    {
+      "pillar": "Structured Concurrency",
+      "authors": "Smith, N. J.",
+      "year": 2018,
+      "title": "Notes on structured concurrency, or: Go statement considered harmful",
+      "venue": "Technical Note / Trio Design Essay",
+      "doi": null
+    }
+  ],
+  "mastery_modules": [
+    { "week": 1, "module": 1, "title": "Environment Setup, CLI & The Inner Loop" },
+    { "week": 1, "module": 2, "title": "Syntax, Namespaces, Types & Control Flow" },
+    { "week": 2, "module": 3, "title": "The 16 Ownership Rules & Zero-Lifetime Thinking" },
+    { "week": 2, "module": 4, "title": "Linear Types, defer/errdefer & Zero-Allocation Hot Paths" },
+    { "week": 3, "module": 5, "title": "service, layer, bundle, needs, fails & provide" },
+    { "week": 3, "module": 6, "title": "Idiomatic CLIs, JSON & Diagnostics" },
+    { "week": 4, "module": 7, "title": "Property-Based Testing, Shrinking & Replay Tokens" },
+    { "week": 4, "module": 8, "title": "Explicit-State Model Checking, Liveness & Linearizability" },
+    { "week": 5, "module": 9, "title": "Structured Concurrency & Deterministic Simulation" },
+    { "week": 5, "module": 10, "title": "SQL (bsqlite/sql), HTTP (@derive(http.Api)) & Native/WASM Builds" },
+    { "week": 6, "module": 11, "title": "Agent-Orchestrated Engineering With skills/blood/SKILL.md" },
+    { "week": 6, "module": 12, "title": "Exploring Blood's Self-Hosting Compiler & Benchmarks" }
+  ],
+  "unaudited_security_packages": [
+    "std.crypto",
+    "std.hash (BLAKE3)",
+    "pkg/bls",
+    "pkg/jwt",
+    "pkg/kzg",
+    "pkg/merkle",
+    "pkg/secp256k1",
+    "pkg/tls",
+    "pkg/tls/io",
+    "pkg/http/tls"
+  ],
+  "disambiguation_note": "This KB covers anomalyco/blood (blood-lang.org, Dec 2026), NOT jkindrix/blood (research language with generational references, Koka algebraic effects, Julia multiple dispatch, and Unison content-addressing)."
+}

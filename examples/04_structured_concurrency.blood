@@ -1,0 +1,64 @@
+/// Reference Example 4: Structured concurrency (`std.tasks`) with `all`, `race`, `race_ok`,
+/// and deterministic cooperative fiber testing (`Tasks.Deterministic` on `--engine vm`).
+namespace kb.concurrency
+
+@derive(Copy)
+pub struct ReplicaError { code: u64 }
+
+priv fn parallel_sum(x: u64, y: u64) -> u64 needs { std.tasks.Tasks } {
+    let (a, b) = all { x * 2, y + 3 }
+    a + b
+}
+
+priv fn hedged_read() -> str needs { std.tasks.Tasks } {
+    race {
+        {
+            std.tasks.fiber_sleep(40_000_000u64)
+            "primary"
+        },
+        {
+            std.tasks.fiber_sleep(10_000_000u64)
+            "replica"
+        },
+    }
+}
+
+priv fn all_fail_first_in_source_order() -> u64 needs { std.tasks.Tasks } fails { ReplicaError } {
+    race_ok {
+        {
+            std.tasks.fiber_sleep(1_000_000u64)
+            fail ReplicaError { code: 7 }
+        },
+        { fail ReplicaError { code: 9 } },
+    }
+}
+
+test "all joins heterogeneous arms" {
+    provide { std.tasks.Tasks.Deterministic } {
+        assert parallel_sum(10, 4) == 27
+    }
+}
+
+test "race returns first result and cancels sibling" {
+    provide { std.tasks.Tasks.Deterministic } {
+        let winner = hedged_read()
+        assert winner == "replica" || winner == "primary"
+    }
+}
+
+test "race_ok preserves first success and source-order first error" {
+    provide { std.tasks.Tasks.Deterministic } {
+        let ok_val: u64 = race_ok {
+            { fail ReplicaError { code: 1 } },
+            42,
+        }
+        assert ok_val == 42
+        let err_code = try {
+            let _ = all_fail_first_in_source_order()?
+            0
+        } catch {
+            ReplicaError { code } => code
+        }
+        assert err_code == 7
+    }
+}

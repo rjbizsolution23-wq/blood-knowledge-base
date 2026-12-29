@@ -1,0 +1,42 @@
+namespace playground.lab01
+
+@derive(Copy, std.Eq)
+pub struct Score {
+    pub wins: u64,
+    pub losses: u64,
+}
+
+pub struct Player {
+    pub name: str,
+    pub score: Score,
+}
+
+pub struct Bag {
+    priv items: Vec<str>,
+}
+
+priv fn add_win(mut p: Player) {
+    p.score.wins += 1
+}
+
+priv fn Bag.first_or_seed(mut b: Bag) -> view str {
+    if b.items.get_view(0) is .Some(v) { return v }
+    b.items.push("seeded")
+    b.items[0]
+}
+
+test "disjoint field survives mut call" {
+    let p = Player { name: "Ada", score: Score { wins: 0, losses: 0 } }
+    let label: view str = p.name
+    add_win(mut p)
+    assert p.score.wins == 1
+    assert label == "Ada"
+}
+
+test "polonius branch return and in-place retain" {
+    let b = Bag { items: [] }
+    assert b.first_or_seed() == "seeded"
+    let xs: Vec<u64> = [1, 2, 3, 4, 5, 6]
+    xs.retain { x => x % 2 == 0 }
+    assert xs.len() == 3 && xs[0] == 2 && xs[2] == 6
+}

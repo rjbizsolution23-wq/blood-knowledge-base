@@ -1,0 +1,28 @@
+namespace playground.lab03
+
+priv fn ceil_pages(rows: u64, size: u64) -> u64 requires size > 0 {
+    if rows == 0 { 0 } else { (rows - 1) / size + 1 }
+}
+
+@overflow(wrap)
+priv fn zigzag_enc(n: u64) -> u64 {
+    let s = n.to_i64()
+    ((s << 1) ^ (s >> 63)).to_u64()
+}
+
+@overflow(wrap)
+priv fn zigzag_dec(z: u64) -> u64 {
+    let half = (z >> 1).to_i64()
+    let mask = -(z & 1).to_i64()
+    (half ^ mask).to_u64()
+}
+
+test "ceiling division always covers rows" (seed: u64, mut random: std.Tape) {
+    let rows = random.pick(1000)
+    assert ceil_pages(rows, 25) * 25 >= rows
+}
+
+test "zigzag bijection" (seed: u64, mut random: std.Tape) {
+    let bits = random.draw<u64>()
+    assert zigzag_dec(zigzag_enc(bits)) == bits
+}

@@ -1,0 +1,6 @@
+Package {
+    name: "blood_playground"
+    entry: "playground.main"
+    caps: [.Fs, .Clock, .Env, .Stdio, .Scheduler]
+    test_caps: [.Fs, .Clock, .Env, .Stdio, .Scheduler]
+}

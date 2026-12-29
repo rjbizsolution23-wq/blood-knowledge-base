@@ -1,0 +1,52 @@
+/// Reference Example 3: Property-based testing with `std.Tape` shrinking and `verify.compare`
+/// differential testing pattern (requires the `verify` package for `verify.*` calls).
+namespace kb.verification
+
+/// Correct ceiling division: how many pages of `page_size` fit `rows` items.
+pub fn page_count_ok(rows: u64, page_size: u64) -> u64 requires page_size > 0 {
+    if rows == 0 { 0 } else { (rows - 1) / page_size + 1 }
+}
+
+/// Intentionally buggy floor division (shrinks to rows = 1 under seed 0).
+pub fn page_count_buggy(rows: u64) -> u64 {
+    rows / 25
+}
+
+/// Bitwise zigzag encoding/decoding (bijection over u64).
+@overflow(wrap)
+pub fn zigzag_encode(n: u64) -> u64 {
+    let signed = n.to_i64()
+    ((signed << 1) ^ (signed >> 63)).to_u64()
+}
+
+@overflow(wrap)
+pub fn zigzag_decode(z: u64) -> u64 {
+    let half = (z >> 1).to_i64()
+    let mask = -(z & 1).to_i64()
+    (half ^ mask).to_u64()
+}
+
+/// Runner-native property test (runs seeds 0..7; supports `--fuzz 30s` and `--replay bt1_...`).
+test "all rows fit on ceiling-divided pages" (seed: u64, mut random: std.Tape) {
+    let rows = random.pick(1000)
+    let pages = page_count_ok(rows, 25)
+    assert pages * 25 >= rows
+}
+
+/// Uncomment with `verify` added via `blood pkg add verify`:
+/// test "zigzag round-trips with verify.property" {
+///     verify.property(seed: 494, trials: 200) { mut t =>
+///         let bits = t.draw<u64>()
+///         zigzag_decode(zigzag_encode(bits)) == bits
+///     }
+/// }
+
+test "zigzag round-trips with runner tape" (seed: u64, mut random: std.Tape) {
+    let bits = random.draw<u64>()
+    assert zigzag_decode(zigzag_encode(bits)) == bits
+}
+
+test "fixed spot check shows why floor division fails" {
+    assert page_count_buggy(1) * 25 < 1
+    assert page_count_ok(1, 25) * 25 >= 1
+}

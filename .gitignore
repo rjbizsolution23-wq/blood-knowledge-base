@@ -1,0 +1,25 @@
+# Large upstream shallow clones (re-fetch via: python scripts/bootstrap_repos.py)
+repos/
+
+# Generated SQLite FTS5 Brain database (rebuild via: python brain_cli.py build)
+blood_brain.db
+blood_brain.db-shm
+blood_brain.db-wal
+
+# Raw yt-dlp dump (use sanitized video/7K14OLdGvu8_metadata.json instead)
+video/*.info.json
+
+# Python / pytest caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Blood local stores / artifacts
+.blood/
+
+# Backups, env & OS noise
+*.bak_*
+.env
+.env.*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,13 @@
+namespace playground
+
+pub fn greeting(name: str) -> str {
+    "ready to master Blood, $name!"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${greeting("builder")}\n")?
+}
+
+test "greeting smoke test" {
+    assert greeting("agent") == "ready to master Blood, agent!"
+}

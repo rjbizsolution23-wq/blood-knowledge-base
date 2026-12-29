@@ -1,0 +1,25 @@
+namespace playground.lab04
+
+@derive(Copy)
+pub struct ArmErr { code: u64 }
+
+priv fn join_two(x: u64, y: u64) -> u64 needs { std.tasks.Tasks } {
+    let (a, b) = all { x * 2, y + 3 }
+    a + b
+}
+
+test "all joins two arms deterministically" {
+    provide { std.tasks.Tasks.Deterministic } {
+        assert join_two(10, 4) == 27
+    }
+}
+
+test "race_ok keeps first success" {
+    provide { std.tasks.Tasks.Deterministic } {
+        let val: u64 = race_ok {
+            { fail ArmErr { code: 1 } },
+            99,
+        }
+        assert val == 99
+    }
+}

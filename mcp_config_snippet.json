@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "blood-lang-brain": {
+      "command": "python",
+      "args": ["blood_knowledge_base/mcp_brain_server.py"]
+    }
+  }
+}

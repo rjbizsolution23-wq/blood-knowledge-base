@@ -1,0 +1,66 @@
+/// Reference Example 2: Typed effects (`service`, `layer`, `needs`, `fails`, `provide`),
+/// middleware wrapping with trailing `..`, and zero-mock deterministic tests.
+namespace kb.effects
+
+@derive(std.Eq, std.Show)
+pub struct InvalidLimit { raw: str }
+
+pub service Store default Store.Empty {
+    fn get_limit() -> str
+}
+
+pub layer Store.Empty: Store needs { std.sys.Fs } {
+    fn get_limit() -> str {
+        std.sys.Fs.read_text("limit.txt") ?? "25"
+    }
+}
+
+/// Wrapping middleware layer: overrides `get_limit` and forwards any other non-priv ops.
+pub layer Store.Fallback: Store needs { Store } {
+    fn get_limit() -> str {
+        let raw = Store.get_limit().trim()
+        if raw.is_empty() { "50" } else { raw }
+    }
+    ..
+}
+
+/// Explicit capabilities (`needs`) and typed error (`fails`) appear after `-> u64`.
+pub fn load_page_limit() -> u64 needs { Store } fails { InvalidLimit } {
+    let text = Store.get_limit()
+    let trimmed = text.trim()
+    try {
+        std.num.parse_u64(trimmed)?
+    } catch {
+        _ => fail InvalidLimit { raw: trimmed }
+    }
+}
+
+test "reads page limit from in-memory filesystem with middleware stack" {
+    provide { std.sys.MemFs, Store.Empty, Store.Fallback } {
+        std.sys.Fs.write("limit.txt", b"75\n")?
+        assert load_page_limit()? == 75
+    }
+}
+
+test "returns typed failure on bad input without touching disk" {
+    provide { std.sys.MemFs, Store.Empty, Store.Fallback } {
+        std.sys.Fs.write("limit.txt", b"not_a_number")?
+        let caught = try {
+            let _ = load_page_limit()?
+            false
+        } catch {
+            InvalidLimit { .. } => true
+        }
+        assert caught
+    }
+}
+
+test "fresh clock and stdio capture per provide block" {
+    provide { std.sys.Clock.Test, std.sys.Stdio.Capture } {
+        assert std.sys.Clock.now() == 0
+        std.sys.Clock.Test.advance(std.time.nanos(42))
+        assert std.sys.Clock.now() == 42
+        std.sys.Stdio.write_out("ok")?
+        assert std.sys.Stdio.Capture.stdout_text()? == "ok"
+    }
+}
