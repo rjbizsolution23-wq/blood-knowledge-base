@@ -5,6 +5,13 @@
   <img src="assets/rj_business_solutions_logo.jpg" alt="RJ Business Solutions Logo" width="92" />
   <p><strong>RJ Business Solutions</strong> &bull; <em>Empowering Generational Wealth</em></p>
   <p>
+    <a href="https://github.com/rjbizsolution23-wq/blood-knowledge-base/actions/workflows/ci.yml"><img src="https://github.com/rjbizsolution23-wq/blood-knowledge-base/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+    <a href="https://github.com/rjbizsolution23-wq/blood-knowledge-base/stargazers"><img src="https://img.shields.io/github/stars/rjbizsolution23-wq/blood-knowledge-base?style=for-the-badge&color=C5A059&labelColor=071426" alt="GitHub Stars" /></a>
+    <a href="https://github.com/rjbizsolution23-wq/blood-knowledge-base/network/members"><img src="https://img.shields.io/github/forks/rjbizsolution23-wq/blood-knowledge-base?style=for-the-badge&color=4FD1E0&labelColor=071426" alt="GitHub Forks" /></a>
+    <a href="https://github.com/rjbizsolution23-wq/blood-knowledge-base/issues"><img src="https://img.shields.io/github/issues/rjbizsolution23-wq/blood-knowledge-base?style=for-the-badge&color=C5A059&labelColor=071426" alt="Open Issues" /></a>
+    <a href="https://github.com/rjbizsolution23-wq/blood-knowledge-base/discussions"><img src="https://img.shields.io/badge/Discussions-Join%20Community-4FD1E0?style=for-the-badge&labelColor=071426" alt="GitHub Discussions" /></a>
+  </p>
+  <p>
     <img src="https://img.shields.io/badge/Blood-v0.0.25%20Verified-C5A059?style=for-the-badge&labelColor=071426" alt="Blood v0.0.25 Verified" />
     <img src="https://img.shields.io/badge/Tests-6%2F6%20Passing-4FD1E0?style=for-the-badge&labelColor=071426" alt="Tests 6/6 Passing" />
     <img src="https://img.shields.io/badge/MCP-8%20FastMCP%20Tools-C5A059?style=for-the-badge&labelColor=071426" alt="MCP 8 FastMCP Tools" />
@@ -12,6 +19,9 @@
     <img src="https://img.shields.io/badge/License-MIT-C5A059?style=for-the-badge&labelColor=071426" alt="MIT License" />
   </p>
 </div>
+
+> **If this repo saved you hours exploring Blood or improved your coding agent's accuracy, please give it a Star!**  
+> Stars help more developers and AI builders find this verified resource. · [**Join Discussions**](https://github.com/rjbizsolution23-wq/blood-knowledge-base/discussions) · [**Submit Your Blood Build**](https://github.com/rjbizsolution23-wq/blood-knowledge-base/issues/new?template=submit_resource.yml) · [**Good First Issues**](https://github.com/rjbizsolution23-wq/blood-knowledge-base/labels/good%20first%20issue)
 
 ---
 
@@ -157,6 +167,29 @@ python scripts/search_kb.py --papers
 - `blood_lookup_package` — First-party package lookup with authority `caps` & `UNAUDITED` flags (116 entries)
 - `blood_list_papers` — All 15 verified peer-reviewed papers & theory essays
 - `blood_get_module` / `blood_log_progress` / `blood_study_status` — Persistent 12-module mastery tracker
+
+---
+
+## Community Showcase & Call for Builders
+
+Built something cool with **`anomalyco/blood`**? Ported a benchmark, wrote a `pkg/verify` model, built a tiny Wasm32 demo, or recorded a walkthrough?
+
+**We feature community builds right here and in [`06_RESOURCES_AND_ECOSYSTEM_DIRECTORY.md`](06_RESOURCES_AND_ECOSYSTEM_DIRECTORY.md)!**
+
+- [**Submit Your Project (2 min form)**](https://github.com/rjbizsolution23-wq/blood-knowledge-base/issues/new?template=submit_resource.yml)
+- [**Share & Ask Questions in GitHub Discussions**](https://github.com/rjbizsolution23-wq/blood-knowledge-base/discussions)
+- [**Browse the Launch & Visibility Playbook**](docs/COMMUNITY_LAUNCH_PLAYBOOK.md)
+
+## Contribute & Get Credited
+
+We love first-time and seasoned open-source contributors! Every merged contributor is credited in release notes and the Community Showcase.
+
+1. Read [**CONTRIBUTING.md**](CONTRIBUTING.md) and our [**Public Roadmap**](ROADMAP.md)
+2. Grab an open [**`good first issue`**](https://github.com/rjbizsolution23-wq/blood-knowledge-base/labels/good%20first%20issue) or [**`help wanted`**](https://github.com/rjbizsolution23-wq/blood-knowledge-base/labels/help%20wanted) ticket
+3. Verify locally with `python scripts/search_kb.py --verify --ci && python -m pytest tests/test_blood_brain.py -v`
+4. Open a PR using our [Pull Request template](.github/PULL_REQUEST_TEMPLATE.md)
+
+> Need enterprise advisory, workshops, or help deploying custom MCP knowledge brains? See [**SUPPORT.md**](SUPPORT.md). · Security reports: [**SECURITY.md**](SECURITY.md). · Community standards: [**CODE_OF_CONDUCT.md**](CODE_OF_CONDUCT.md).
 
 ---
 

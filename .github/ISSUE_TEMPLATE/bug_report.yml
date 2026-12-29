@@ -1,0 +1,34 @@
+name: Bug Report / Outdated Blood Syntax
+description: Report a broken .blood example, outdated 0.x syntax, or Brain CLI/MCP bug.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Documentation / Blood 0.x syntax
+        - blood_playground/ or examples/
+        - Blood Brain CLI / FTS5 / MCP server
+        - Global installer (install_global.py)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: blood_version
+    attributes:
+      label: Blood compiler version (if applicable)
+      placeholder: "e.g. blood 0.0.25"
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Share the exact issue or compiler diagnostic you saw.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Expected behavior or suggested fix
+      description: Link to upstream anomalyco/blood docs or code if available.

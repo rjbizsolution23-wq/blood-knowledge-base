@@ -61,7 +61,7 @@ def cmd_papers(catalog: dict) -> int:
     return 0
 
 
-def cmd_verify(catalog: dict) -> int:
+def cmd_verify(catalog: dict, ci: bool = False) -> int:
     errors: list[str] = []
     checked = 0
 
@@ -72,8 +72,9 @@ def cmd_verify(catalog: dict) -> int:
         ("examples", catalog.get("examples", []), "path"),
         ("brain_stack", catalog.get("brain_stack", []), "path"),
         ("playground", catalog.get("playground", []), "path"),
-        ("upstream_repos", catalog.get("upstream_repos", []), "local_path"),
     ]
+    if not ci:
+        groups.append(("upstream_repos", catalog.get("upstream_repos", []), "local_path"))
     for group_name, items, key in groups:
         for item in items:
             rel = item[key]
@@ -155,13 +156,14 @@ def main() -> int:
     parser.add_argument("--list", action="store_true", help="List KB docs, examples, skills, and modules")
     parser.add_argument("--papers", action="store_true", help="List verified academic papers")
     parser.add_argument("--verify", action="store_true", help="Validate catalog.json and all local paths")
+    parser.add_argument("--ci", action="store_true", help="In CI mode, skip gitignored upstream repos/ clones")
     parser.add_argument("--limit", type=int, default=40, help="Max search hits to display (default: 40)")
     args = parser.parse_args()
 
     catalog = load_catalog()
 
     if args.verify:
-        return cmd_verify(catalog)
+        return cmd_verify(catalog, ci=args.ci)
     if args.list:
         return cmd_list(catalog)
     if args.papers:

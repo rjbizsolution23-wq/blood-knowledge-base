@@ -1,0 +1,40 @@
+name: Submit a Community Resource / Blood Build
+description: Share a Blood project, demo, benchmark, talk, or tutorial to get featured in the Showcase & Directory.
+title: "[Community Showcase] "
+labels: ["community-showcase", "help wanted"]
+body:
+  - type: input
+    id: project_name
+    attributes:
+      label: Project / Resource Name
+      placeholder: "e.g. awesome-blood-cli"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Public URL (GitHub, YouTube, Blog, Demo)
+      placeholder: "https://github.com/..."
+    validations:
+      required: true
+  - type: input
+    id: blood_version
+    attributes:
+      label: Blood version tested with
+      placeholder: "e.g. 0.0.25"
+  - type: textarea
+    id: summary
+    attributes:
+      label: What does it do & why is it cool?
+      description: 1–3 sentences we can feature in the README Community Showcase and Ecosystem Directory.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Verification
+      options:
+        - label: This targets `anomalyco/blood` (not unrelated `jkindrix/blood`).
+          required: true
+        - label: I am happy to be credited publicly in the README / Ecosystem Directory.
+          required: false

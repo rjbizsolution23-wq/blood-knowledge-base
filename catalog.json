@@ -108,6 +108,36 @@
       "id": "founder_dossier",
       "path": "docs/FOUNDER_DOSSIER.md",
       "title": "Founder Dossier — Blood Knowledge Base & Lang Brain OS"
+    },
+    {
+      "id": "contributing",
+      "path": "CONTRIBUTING.md",
+      "title": "Contributing Guide"
+    },
+    {
+      "id": "code_of_conduct",
+      "path": "CODE_OF_CONDUCT.md",
+      "title": "Contributor Covenant Code of Conduct"
+    },
+    {
+      "id": "security",
+      "path": "SECURITY.md",
+      "title": "Security Policy & Blood 0.x Boundaries"
+    },
+    {
+      "id": "support",
+      "path": "SUPPORT.md",
+      "title": "Community Support & Enterprise Advisory"
+    },
+    {
+      "id": "roadmap",
+      "path": "ROADMAP.md",
+      "title": "Public Roadmap & Help Wanted Milestones"
+    },
+    {
+      "id": "community_launch_playbook",
+      "path": "docs/COMMUNITY_LAUNCH_PLAYBOOK.md",
+      "title": "Community Launch & Visibility Playbook"
     }
   ],
   "assets": [

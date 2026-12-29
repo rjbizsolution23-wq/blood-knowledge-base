@@ -1,0 +1,24 @@
+name: Feature / Lab / Paper Request
+description: Suggest a new Blood lab, CS paper summary, MCP tool, or curriculum improvement.
+title: "[Request] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should we add or improve?
+      description: Be specific about how it helps developers or AI coding agents master Blood.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Verified references (optional)
+      description: Link to official docs, repos, or peer-reviewed papers (no unverified citations).
+  - type: checkboxes
+    id: willing
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd be interested in opening a PR for this!
+          required: false
