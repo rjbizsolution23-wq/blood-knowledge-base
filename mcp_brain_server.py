@@ -14,8 +14,6 @@ Built by Rick Jefferson | RJ Business Solutions (https://rickjefferson.com)
   8. blood_study_status    — Return DB index counts & overall mastery completion summary
 """
 
-from __future__ import annotations
-
 import json
 import sys
 from pathlib import Path

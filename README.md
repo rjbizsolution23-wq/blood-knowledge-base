@@ -17,6 +17,8 @@
     <img src="https://img.shields.io/badge/MCP-8%20FastMCP%20Tools-C5A059?style=for-the-badge&labelColor=071426" alt="MCP 8 FastMCP Tools" />
     <img src="https://img.shields.io/badge/Papers-15%20Verified%20CS%20Papers-4FD1E0?style=for-the-badge&labelColor=071426" alt="15 Verified CS Papers" />
     <img src="https://img.shields.io/badge/License-MIT-C5A059?style=for-the-badge&labelColor=071426" alt="MIT License" />
+    <a href="./CLA.md"><img src="https://img.shields.io/badge/Contributors-CLA%20Protected-4FD1E0?style=for-the-badge&labelColor=071426" alt="CLA Protected" /></a>
+    <a href="./COMMERCIAL-LICENSE.md"><img src="https://img.shields.io/badge/Enterprise-RJ%20Business%20Solutions-C5A059?style=for-the-badge&labelColor=071426" alt="Enterprise Licensing" /></a>
   </p>
 </div>
 
@@ -27,7 +29,7 @@
 
 # Blood Programming Language — Master Knowledge Base, Code & Papers Vault
 
-**Architected & Published by [Rick Jefferson](docs/RICK_JEFFERSON_BIO.md) · [RJ Business Solutions](https://rickjefferson.com)**  
+**Architected & Published by [Rick Jefferson](docs/RICK_JEFFERSON_BIO.md) · [RJ Business Solutions](https://rjbusinesssolutions.org)**  
 > *"Knowledge creates options. Systems create freedom."* — **Rick Jefferson**
 
 > **Primary Subject:** **Blood** (`anomalyco/blood` · [blood-lang.org](https://blood-lang.org)) — an open-source, self-hosting, memory-safe systems programming language built by **Anomaly** (the team behind OpenCode), compiling to native machine code and WebAssembly with zero garbage collection, zero lifetime annotations, typed effects (`needs`/`fails`), sub-second incremental checks, and built-in verification.
