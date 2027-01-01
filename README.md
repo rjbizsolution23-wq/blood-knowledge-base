@@ -21,7 +21,7 @@
 </div>
 
 > **If this repo saved you hours exploring Blood or improved your coding agent's accuracy, please give it a Star!**  
-> Stars help more developers and AI builders find this verified resource. · [**Join Discussions**](https://github.com/rjbizsolution23-wq/blood-knowledge-base/discussions) · [**Submit Your Blood Build**](https://github.com/rjbizsolution23-wq/blood-knowledge-base/issues/new?template=submit_resource.yml) · [**Good First Issues**](https://github.com/rjbizsolution23-wq/blood-knowledge-base/labels/good%20first%20issue)
+> Stars help more developers and AI builders find this verified resource. · [**Live Interactive Funnel**](https://rjbizsolution23-wq.github.io/blood-knowledge-base/) · [**Join Discussions**](https://github.com/rjbizsolution23-wq/blood-knowledge-base/discussions) · [**Submit Your Blood Build**](https://github.com/rjbizsolution23-wq/blood-knowledge-base/issues/new?template=submit_resource.yml) · [**Good First Issues**](https://github.com/rjbizsolution23-wq/blood-knowledge-base/labels/good%20first%20issue)
 
 ---
 
@@ -177,6 +177,8 @@ Built something cool with **`anomalyco/blood`**? Ported a benchmark, wrote a `pk
 **We feature community builds right here and in [`06_RESOURCES_AND_ECOSYSTEM_DIRECTORY.md`](06_RESOURCES_AND_ECOSYSTEM_DIRECTORY.md)!**
 
 - [**Submit Your Project (2 min form)**](https://github.com/rjbizsolution23-wq/blood-knowledge-base/issues/new?template=submit_resource.yml)
+- [**Use the Live Interactive Funnel (Explorer, Rating & Collab)**](https://rjbizsolution23-wq.github.io/blood-knowledge-base/)
+- [**Facebook Funnel & Ads Playbook**](docs/FACEBOOK_FUNNEL_PLAYBOOK.md)
 - [**Share & Ask Questions in GitHub Discussions**](https://github.com/rjbizsolution23-wq/blood-knowledge-base/discussions)
 - [**Browse the Launch & Visibility Playbook**](docs/COMMUNITY_LAUNCH_PLAYBOOK.md)
 

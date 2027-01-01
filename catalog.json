@@ -138,7 +138,20 @@
       "id": "community_launch_playbook",
       "path": "docs/COMMUNITY_LAUNCH_PLAYBOOK.md",
       "title": "Community Launch & Visibility Playbook"
+    },
+    {
+      "id": "facebook_funnel_playbook",
+      "path": "docs/FACEBOOK_FUNNEL_PLAYBOOK.md",
+      "title": "Facebook Funnel & Launch Playbook"
     }
+  ],
+  "funnel_site": [
+    { "path": "docs/index.html", "role": "Facebook-optimized Use It -> Rate It -> Collab landing page" },
+    { "path": "docs/styles.css", "role": "RJ Business Solutions dark navy/gold/cyan responsive CSS" },
+    { "path": "docs/app.js", "role": "Interactive explorer, mastery tracker, 5-star review & social share JS" },
+    { "path": "docs/data.json", "role": "Exported 93 errors, 116 packages, 15 papers & 12 modules" },
+    { "path": "docs/og-blood-facebook.jpg", "role": "1200x630 Facebook Open Graph preview card" },
+    { "path": "scripts/build_funnel_assets.py", "role": "Reproducible OG image, asset copy & data.json builder" }
   ],
   "assets": [
     { "path": "assets/blood_kb_hero.svg", "role": "1200x320 RJ Business Solutions hero banner SVG" },

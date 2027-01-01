@@ -1,0 +1,1633 @@
+{
+  "schema_version": 1,
+  "version": "v0.0.25",
+  "repo": {
+    "owner": "rjbizsolution23-wq",
+    "name": "blood-knowledge-base",
+    "url": "https://github.com/rjbizsolution23-wq/blood-knowledge-base",
+    "pages_url": "https://rjbizsolution23-wq.github.io/blood-knowledge-base/",
+    "issues_url": "https://github.com/rjbizsolution23-wq/blood-knowledge-base/issues",
+    "discussions_url": "https://github.com/rjbizsolution23-wq/blood-knowledge-base/discussions",
+    "submit_url": "https://github.com/rjbizsolution23-wq/blood-knowledge-base/issues/new?template=submit_resource.yml",
+    "good_first_issue_url": "https://github.com/rjbizsolution23-wq/blood-knowledge-base/labels/good%20first%20issue"
+  },
+  "branding": {
+    "author": "Rick Jefferson",
+    "title": "Financial, Technology & Operational Systems Strategist",
+    "organization": "RJ Business Solutions",
+    "tagline": "Empowering Generational Wealth",
+    "quote": "Knowledge creates options. Systems create freedom.",
+    "website": "https://rickjefferson.com",
+    "email": "rickjefferson@rickjeffersonsolutions.com",
+    "phone": "(817) 587-4783",
+    "hq": "99 Regency Pkwy., Suite 305, Mansfield, TX 76063",
+    "github": "https://github.com/rjbizsolution23-wq",
+    "palette": {
+      "deep_navy": "#071426",
+      "metallic_gold": "#C5A059",
+      "cyan_accent": "#4FD1E0"
+    }
+  },
+  "counts": {
+    "error_codes": 93,
+    "packages": 116,
+    "papers": 15,
+    "mastery_modules": 12
+  },
+  "error_codes": [
+    {
+      "code": "aliased_call_arguments",
+      "raised_when": "two arguments of one call reach the same `mut` root",
+      "fix": "compute one into a local first"
+    },
+    {
+      "code": "aliased_loop_source",
+      "raised_when": "a loop's source is also written in its body",
+      "fix": "iterate a copy, or index"
+    },
+    {
+      "code": "ambiguous_provider",
+      "raised_when": "two providers supply the same service",
+      "fix": "provide one"
+    },
+    {
+      "code": "argument_arity_mismatch",
+      "raised_when": "a call with the wrong number of arguments",
+      "fix": "match the signature"
+    },
+    {
+      "code": "blanket_impl",
+      "raised_when": "a blanket `impl<T> Trait for T` (bounded or not) is declared; it would overlap every other impl of the trait",
+      "fix": "write a helper `fn Trait.helper<T: Bound>(x: T)` or a default trait method; `impl<T> Trait for Vec<T>` keeps a head and is fine"
+    },
+    {
+      "code": "block_expand",
+      "raised_when": "a `provide`, `defer` or `scope` block whose expansion was refused",
+      "fix": "read the inner fault"
+    },
+    {
+      "code": "call_aliases",
+      "raised_when": "a call's arguments alias one another",
+      "fix": "compute into a local first"
+    },
+    {
+      "code": "cannot_mutate_immutable_borrow",
+      "raised_when": "a write through a read borrow",
+      "fix": "take `mut` on the parameter, or copy the value first"
+    },
+    {
+      "code": "contract_violation_static",
+      "raised_when": "a trivially broken unsigned `requires` literal/widening bound, a disjoint unsigned `where` range, or a `mut`/`move` use inside a contract clause",
+      "fix": "fix the law or the call"
+    },
+    {
+      "code": "convention_mismatch",
+      "raised_when": "a parameter's read/`mut`/`move` convention and the argument's disagree",
+      "fix": "write `mut x`/`move x` at the call, or drop it"
+    },
+    {
+      "code": "copy_of_handle",
+      "raised_when": "a copy of a value that holds a reference and is not copyable",
+      "fix": "move it, or `.clone()` the owning value"
+    },
+    {
+      "code": "dbg_in_external",
+      "raised_when": "an external dependency calls `dbg` or `std.dbg`",
+      "fix": "remove the debug call, or accept `needs { std.Log }` and log through `std.Log`"
+    },
+    {
+      "code": "derive_attr",
+      "raised_when": "a `@derive` the deriver refuses for this type",
+      "fix": "read the message; remove only `Clone` or `std.Clone` (keep valid `Copy`; explicit `impl std.Clone` is refused), and follow the diagnostic for other cases"
+    },
+    {
+      "code": "dot_call",
+      "raised_when": "a `.method()` no companion or trait provides",
+      "fix": "find the method's owner with `blood map --sig`"
+    },
+    {
+      "code": "duplicate_definition",
+      "raised_when": "one name declared twice in a scope",
+      "fix": "rename or delete one"
+    },
+    {
+      "code": "effect_kind_mismatch",
+      "raised_when": "a `needs` entry that names something that is not a service",
+      "fix": "name a service or a service bundle (never a layer, value or plain fn)"
+    },
+    {
+      "code": "emit",
+      "raised_when": "the build could not emit or link the program (a body gap, a duplicate unit, a failed cc)",
+      "fix": "read the item and message: fill the named gap, rename the duplicate, or fix the C it names"
+    },
+    {
+      "code": "extern_signature",
+      "raised_when": "an `extern` declaration whose signature the ABI refuses",
+      "fix": "match the C shape"
+    },
+    {
+      "code": "extra_struct_field",
+      "raised_when": "a literal writes a field the type does not declare",
+      "fix": "delete the field"
+    },
+    {
+      "code": "for_break_value_without_else",
+      "raised_when": "a `for` yields a value on `break` but has no `else`",
+      "fix": "add `else`, or bare `break`"
+    },
+    {
+      "code": "infinite_loop_without_type",
+      "raised_when": "a loop that only continues has no exit to give it a type",
+      "fix": "add an exit (`loop { if done { break } .. }`), or `return` from inside it; no annotation types it"
+    },
+    {
+      "code": "internal_error",
+      "raised_when": "a compiler invariant broke: a Blood bug, not your program",
+      "fix": "report it with the definition"
+    },
+    {
+      "code": "invalid_const_expression",
+      "raised_when": "a `const` initializer that is not a constant expression",
+      "fix": "use literals, consts and const-callable fns"
+    },
+    {
+      "code": "invalid_copy",
+      "raised_when": "a `@derive(Copy)` type declares a field that can never copy (e.g. `str`, `buf<T>` or `Vec<T>`)",
+      "fix": "drop `Copy` from the derive, or change the field"
+    },
+    {
+      "code": "invalid_error_type",
+      "raised_when": "a `fails` entry that is not an error type",
+      "fix": "name a struct or enum"
+    },
+    {
+      "code": "invalid_index_type",
+      "raised_when": "an index or slice bound that is signed or not an integer",
+      "fix": "index with `u64` (or `u8`/`u16`/`u32`, which widen losslessly)"
+    },
+    {
+      "code": "invalid_inout_argument",
+      "raised_when": "a `mut` argument that is not a place",
+      "fix": "pass a local, a field or `v[i]`"
+    },
+    {
+      "code": "invalid_intrinsic_signature",
+      "raised_when": "an intrinsic declared with a signature other than its own, or used outside `std`",
+      "fix": "match the documented signature exactly"
+    },
+    {
+      "code": "invalid_operator",
+      "raised_when": "an operator a type has no such operator for",
+      "fix": "use the method or conversion the message names"
+    },
+    {
+      "code": "invalid_pattern_guard",
+      "raised_when": "a `match` guard assigns, mutates, moves, defers, fails or calls a function with `needs`",
+      "fix": "keep the guard pure and read-only; move the effect into the arm body"
+    },
+    {
+      "code": "invalid_place",
+      "raised_when": "a write or `mut` call on something that is not a place",
+      "fix": "assign to a local, a field or `v[i]`"
+    },
+    {
+      "code": "invalid_repr",
+      "raised_when": "a `@repr` the type cannot take",
+      "fix": "match the shape `@repr` requires"
+    },
+    {
+      "code": "jump_out_of_defer",
+      "raised_when": "a jump out of a `defer` action, including early return via `Option` or `Result` `?`",
+      "fix": "let the body fall through"
+    },
+    {
+      "code": "layer_captures_borrow",
+      "raised_when": "a `provide` wiring captures a borrow",
+      "fix": "give the layer an owned value"
+    },
+    {
+      "code": "layer_service_mismatch",
+      "raised_when": "a layer provided for a different service",
+      "fix": "provide a layer of that service"
+    },
+    {
+      "code": "let_else_falls_through",
+      "raised_when": "a `let ... else` block that does not diverge",
+      "fix": "end it in `fail`, `break` or `continue`"
+    },
+    {
+      "code": "linear_copy",
+      "raised_when": "copying a `linear` value",
+      "fix": "move it, and sink it exactly once"
+    },
+    {
+      "code": "linear_not_consumed",
+      "raised_when": "a `linear` value that is never consumed",
+      "fix": "pass it on, or close it"
+    },
+    {
+      "code": "literal_out_of_range",
+      "raised_when": "a literal outside its type's range",
+      "fix": "widen the type, or fix the value"
+    },
+    {
+      "code": "live_view",
+      "raised_when": "a write or move conflicts with a live loan",
+      "fix": "bind `.clone()`, take `mut`, or restructure"
+    },
+    {
+      "code": "loop_arity_mismatch",
+      "raised_when": "`continue(..)` passes a different number of state values than the loop holds",
+      "fix": "pass every state value, in order"
+    },
+    {
+      "code": "loop_break_type_mismatch",
+      "raised_when": "`break` values of different types in one loop",
+      "fix": "make every `break` one type"
+    },
+    {
+      "code": "loop_fallthrough",
+      "raised_when": "a `loop` branch that neither `continue`s nor `break`s",
+      "fix": "end every branch in one"
+    },
+    {
+      "code": "loop_move_capture",
+      "raised_when": "a closure in a loop captures a value the loop moves",
+      "fix": "copy it, or restructure the capture"
+    },
+    {
+      "code": "manifest_refused",
+      "raised_when": "a `package.blood` in the checkout could not be read or is malformed",
+      "fix": "fix the manifest the item names"
+    },
+    {
+      "code": "missing_provider",
+      "raised_when": "a layer wired in `provide { ... }` needs a service nothing in scope provides",
+      "fix": "add a layer for that service to the same `provide { ... }`, or declare it in `needs` and provide it one level up"
+    },
+    {
+      "code": "missing_runtime",
+      "raised_when": "the program calls into the runtime and the link found none of it",
+      "fix": "write the definition as a fn, or move it to a .blood file the build loads"
+    },
+    {
+      "code": "missing_struct_field",
+      "raised_when": "a struct or variant literal leaves out a field with no default",
+      "fix": "write the field, or give it a default"
+    },
+    {
+      "code": "move_from_index",
+      "raised_when": "moving a value out of an index place",
+      "fix": "copy it, remove/swap it, or use std.mem.take/replace for owned values"
+    },
+    {
+      "code": "moved_read_param",
+      "raised_when": "moving out of a read parameter",
+      "fix": "write `move` on the parameter, or copy it"
+    },
+    {
+      "code": "mut_place_empty",
+      "raised_when": "a `mut` place is empty when needed or on exit",
+      "fix": "refill it before use and on every exit"
+    },
+    {
+      "code": "non_exhaustive_match",
+      "raised_when": "a `match` with no arm for a case",
+      "fix": "cover it, or add `_`"
+    },
+    {
+      "code": "not_built_yet",
+      "raised_when": "a construct that parses but is not implemented",
+      "fix": "use the shape the message names"
+    },
+    {
+      "code": "not_copyable",
+      "raised_when": "a copy of a value that does not copy: `.clone()`/`.to_owned()` of a type parameter with no `std.Clone` bound, or `[x; n]` of a type that is not `std.Copy`",
+      "fix": "add a `std.Clone` bound, `.clone()` an owning value, or `@derive(Copy)` the type"
+    },
+    {
+      "code": "old_syntax",
+      "raised_when": "a form Blood replaced (e.g. an `as` cast)",
+      "fix": "write the form the message names; for supported legacy forms, see `blood rewrite` and `blood guide upgrading`"
+    },
+    {
+      "code": "orphan_impl",
+      "raised_when": "an `impl` defines neither the trait nor an uncovered local head type in this package",
+      "fix": "move the `impl` into the trait's or type's package, or wrap the foreign type in a local struct"
+    },
+    {
+      "code": "overlapping_impl",
+      "raised_when": "two `impl` blocks of the same trait have unifiable `Self` types",
+      "fix": "remove or narrow one `impl` so their `Self` types are disjoint"
+    },
+    {
+      "code": "ownership_uncertified",
+      "raised_when": "a definition whose ownership could not be proven",
+      "fix": "state the copy or move the message names"
+    },
+    {
+      "code": "privacy_violation",
+      "raised_when": "code outside a type's package, namespace or realm constructs, matches or calls a `priv` or `linear` sealed member",
+      "fix": "use a `pub` constructor or helper in the type's own home namespace"
+    },
+    {
+      "code": "provider_cycle",
+      "raised_when": "providers that need each other",
+      "fix": "remove the cycle"
+    },
+    {
+      "code": "refutable_let",
+      "raised_when": "a `let` pattern that can miss, with no `else`",
+      "fix": "add `else`, or use `match`"
+    },
+    {
+      "code": "region_escape_assign",
+      "raised_when": "a slice assigned to a name outside its `Arena` block",
+      "fix": "bind it inside the block"
+    },
+    {
+      "code": "region_escape_loop_control",
+      "raised_when": "a slice carried out of a loop by `break` or `continue`, or a `break` / `continue` inside a closure or inline closure trying to leave an enclosing loop",
+      "fix": "carry an owned value, or move the `break` / `continue` out of the closure"
+    },
+    {
+      "code": "region_escape_return",
+      "raised_when": "a slice or view returned out of the `Arena` block that supplies it",
+      "fix": "return an owned value, or keep the scan inside the block"
+    },
+    {
+      "code": "reserved_copy",
+      "raised_when": "a user method named `copy`",
+      "fix": "rename it: `copy` and `clone` are the language's"
+    },
+    {
+      "code": "sealed_field_read",
+      "raised_when": "a private field read without the declaring package's authority or the std/compiler bridge",
+      "fix": "read it through a `pub` method in the type's namespace"
+    },
+    {
+      "code": "sealed_field_write",
+      "raised_when": "a write to a sealed field from outside the type's home",
+      "fix": "add a method in the type's namespace"
+    },
+    {
+      "code": "second_class_closure",
+      "raised_when": "a closure parameter (`T -> R`) stored or returned, or a function whose `needs`, `fails` or `requires` the place can't take",
+      "fix": "declare the parameter as `fn(T) -> R`; for a function, read the message"
+    },
+    {
+      "code": "service_wiring",
+      "raised_when": "a `provide` whose capability the function cannot hold, or a call with no provider",
+      "fix": "list it in `needs`, or provide it at a root (`main`, test)"
+    },
+    {
+      "code": "store_error",
+      "raised_when": "the store refused a read or write",
+      "fix": "retry, and report it if it repeats"
+    },
+    {
+      "code": "syntax_error",
+      "raised_when": "the parser could not read the tokens",
+      "fix": "fix the form at the caret"
+    },
+    {
+      "code": "test_engine_unavailable",
+      "raised_when": "the selected engine cannot run this test",
+      "fix": "drop `--engine` to let the runner choose, or use `--engine vm` for tape and fiber tests"
+    },
+    {
+      "code": "totality_violation",
+      "raised_when": "a `requires`, `ensures` or `where` rule calls a function the compiler cannot show always returns",
+      "fix": "keep the helper pure and bounded: no recursion, closures, failing or mutating calls, or loops other than `for x in xs` and `for i in a..b`"
+    },
+    {
+      "code": "trait_impl",
+      "raised_when": "a trait used where no impl exists",
+      "fix": "add `@derive` or an `impl`"
+    },
+    {
+      "code": "type_argument",
+      "raised_when": "a generic call whose type arguments are missing or ambiguous",
+      "fix": "write them at the call, or give the value a typed slot"
+    },
+    {
+      "code": "type_mismatch",
+      "raised_when": "two types in one place disagree",
+      "fix": "make both sides one type, and give a literal a typed slot"
+    },
+    {
+      "code": "typed_hole",
+      "raised_when": "a typed hole (`?N: Type` or `$name`) was reached: the message carries its expected type and in-scope locals",
+      "fix": "write the value the hole stands for, or run `blood check FILE`"
+    },
+    {
+      "code": "unbound_name",
+      "raised_when": "a name nothing declares, or a private name outside its home",
+      "fix": "fix the spelling or the full path"
+    },
+    {
+      "code": "unclosed_delimiter",
+      "raised_when": "a `(`, `[` or `{` with no partner",
+      "fix": "close it"
+    },
+    {
+      "code": "undeclared_dep",
+      "raised_when": "a direct reference names a package missing from `deps` (or `test_deps` for tests), or `std` names another package",
+      "fix": "add `Dep { name: \"...\" }` to `deps` or `test_deps` in `package.blood` (include `source`/`caps` for external deps; remove any prior `Grant` when promoting a transitive dep)"
+    },
+    {
+      "code": "undeclared_failure",
+      "raised_when": "a `fail` of a type the signature does not name",
+      "fix": "add it to `fails`"
+    },
+    {
+      "code": "unhandled_failure",
+      "raised_when": "a failure a `try` or function does not handle or declare",
+      "fix": "catch it, or add it to `fails`"
+    },
+    {
+      "code": "unknown_field",
+      "raised_when": "a field or enum variant the type does not declare",
+      "fix": "spell a declared field or variant"
+    },
+    {
+      "code": "unreachable_catch_arm",
+      "raised_when": "a catch arm for a failure the body cannot raise",
+      "fix": "delete it, or fix the body"
+    },
+    {
+      "code": "unreachable_match_arm",
+      "raised_when": "an arm an earlier arm already covers",
+      "fix": "delete it, or reorder"
+    },
+    {
+      "code": "unsupported_def_kind",
+      "raised_when": "a definition of the wrong kind here (a `test` used by code, a non-layer in `provide`)",
+      "fix": "use a fn, const, type or layer"
+    },
+    {
+      "code": "unsupported_pattern",
+      "raised_when": "a pattern this position does not take",
+      "fix": "write a variant, literal, binding or `_`"
+    },
+    {
+      "code": "unsupported_type",
+      "raised_when": "a type this position or backend does not support",
+      "fix": "use a scalar, struct, enum, slice, buf or `str`"
+    },
+    {
+      "code": "unterminated_string",
+      "raised_when": "a string literal with no closing quote",
+      "fix": "close it"
+    },
+    {
+      "code": "untyped_literal",
+      "raised_when": "a bare literal with no type from its slot, suffix or use",
+      "fix": "annotate the binding, or write `1u64`"
+    },
+    {
+      "code": "use_after_move",
+      "raised_when": "a value used after it was moved",
+      "fix": "move it once, or copy before the move"
+    },
+    {
+      "code": "view_escapes",
+      "raised_when": "a view stored, returned or passed where it outlives its lender",
+      "fix": "copy it, or return `-> view T`"
+    },
+    {
+      "code": "worker_violation",
+      "raised_when": "a thread worker takes or returns something that cannot cross a thread",
+      "fix": "pass scalars or owned values"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bitmap",
+      "category": "Collections and numbers",
+      "purpose": "Roaring bitmaps",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "blas",
+      "category": "Collections and numbers",
+      "purpose": "vector and matrix routines, in Blood or on Accelerate and OpenBLAS",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "blas.cblas",
+      "category": "Collections and numbers",
+      "purpose": "vector and matrix routines, in Blood or on Accelerate and OpenBLAS",
+      "authority": "`ffi`",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "cache",
+      "category": "Collections and numbers",
+      "purpose": "bounded LRU/TinyLFU caches with TTL/TTI and single-flight loading",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "decimal",
+      "category": "Collections and numbers",
+      "purpose": "exact decimal arithmetic for money",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "graph",
+      "category": "Collections and numbers",
+      "purpose": "graphs, traversals and shortest paths",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "kmeans",
+      "category": "Collections and numbers",
+      "purpose": "k-means clustering",
+      "authority": "`Scheduler`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "math",
+      "category": "Collections and numbers",
+      "purpose": "2D and 3D vectors, matrices and quaternions",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "math.tex",
+      "category": "Collections and numbers",
+      "purpose": "parses and lays out LaTeX math",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "pool",
+      "category": "Collections and numbers",
+      "purpose": "bounded pools for connections and other resources",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "ratelimit",
+      "category": "Collections and numbers",
+      "purpose": "token-bucket and GCRA rate limits",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "rational",
+      "category": "Collections and numbers",
+      "purpose": "exact fractions",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "schedule",
+      "category": "Collections and numbers",
+      "purpose": "retry/repeat schedules: backoff, jitter and 5-field cron",
+      "authority": "`Clock`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "sketch",
+      "category": "Collections and numbers",
+      "purpose": "Bloom and cuckoo filters, HyperLogLog, Count-Min and KLL",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "trie",
+      "category": "Collections and numbers",
+      "purpose": "radix tries and IP routing tables",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "uint",
+      "category": "Collections and numbers",
+      "purpose": "128, 256 and 512-bit unsigned integers",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "brotli",
+      "category": "Compression and archives",
+      "purpose": "Brotli codec",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "lz4",
+      "category": "Compression and archives",
+      "purpose": "LZ4 blocks and frames",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "snappy",
+      "category": "Compression and archives",
+      "purpose": "Snappy blocks and frames",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "tar",
+      "category": "Compression and archives",
+      "purpose": "tar archives (USTAR, PAX and GNU)",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "xz",
+      "category": "Compression and archives",
+      "purpose": "XZ and LZMA2",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "zip",
+      "category": "Compression and archives",
+      "purpose": "ZIP archives",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "bls",
+      "category": "Cryptography",
+      "purpose": "BLS12-381 signatures, through the native `blst` library",
+      "authority": "`ffi`",
+      "is_early": 1,
+      "is_unaudited": 1
+    },
+    {
+      "name": "kzg",
+      "category": "Cryptography",
+      "purpose": "KZG polynomial commitments, through `blst`",
+      "authority": "`ffi`",
+      "is_early": 1,
+      "is_unaudited": 1
+    },
+    {
+      "name": "merkle",
+      "category": "Cryptography",
+      "purpose": "Merkle trees and inclusion proofs",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 1
+    },
+    {
+      "name": "secp256k1",
+      "category": "Cryptography",
+      "purpose": "ECDSA verification and key recovery, through `libsecp256k1`",
+      "authority": "`ffi`",
+      "is_early": 1,
+      "is_unaudited": 1
+    },
+    {
+      "name": "arrow",
+      "category": "Data formats",
+      "purpose": "Apache Arrow arrays, record batches, compute kernels and IPC files",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "cbor",
+      "category": "Data formats",
+      "purpose": "CBOR encoding and decoding",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "config",
+      "category": "Data formats",
+      "purpose": "settings from `.env` (dotenv) and TOML, secrets kept out of errors",
+      "authority": "`Env`, `Fs`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "csv",
+      "category": "Data formats",
+      "purpose": "CSV and TSV reading and writing",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "gguf",
+      "category": "Data formats",
+      "purpose": "GGUF model headers, metadata and tensor tables",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "html",
+      "category": "Data formats",
+      "purpose": "entities and escaping",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "md",
+      "category": "Data formats",
+      "purpose": "Markdown and GFM to HTML or terminal text",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "mermaid",
+      "category": "Data formats",
+      "purpose": "Mermaid diagrams, laid out and exported as SVG",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "msgpack",
+      "category": "Data formats",
+      "purpose": "MessagePack encoding and decoding",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "parquet",
+      "category": "Data formats",
+      "purpose": "reads Apache Parquet files",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "pdf",
+      "category": "Data formats",
+      "purpose": "reads, splits and merges PDFs, and extracts raw text",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "proto",
+      "category": "Data formats",
+      "purpose": "Protobuf encoding, decoding and code generation",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "proto.gen",
+      "category": "Data formats",
+      "purpose": "Protobuf encoding, decoding and code generation",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "semver",
+      "category": "Data formats",
+      "purpose": "semantic versions and version requirements",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "toml",
+      "category": "Data formats",
+      "purpose": "parses, edits and formats TOML, keeping comments",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "xml",
+      "category": "Data formats",
+      "purpose": "scans XML 1.0 a chunk at a time",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "yaml",
+      "category": "Data formats",
+      "purpose": "parses and writes YAML 1.2.2",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "bsqlite",
+      "category": "Databases",
+      "purpose": "reads and writes SQLite 3 files, also from C and WebAssembly",
+      "authority": "`Clock`, `Fs`, `Stdio`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "bsqlite.cabi",
+      "category": "Databases",
+      "purpose": "reads and writes SQLite 3 files, also from C and WebAssembly",
+      "authority": "`Clock`, `Fs`, `Stdio`, `ffi`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "kv",
+      "category": "Databases",
+      "purpose": "an embedded key-value store",
+      "authority": "`Fs`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "pg",
+      "category": "Databases",
+      "purpose": "a PostgreSQL client",
+      "authority": "`Clock`, `Fs`, `Net`, `Random`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "redis",
+      "category": "Databases",
+      "purpose": "a Redis client",
+      "authority": "`Clock`, `Fs`, `Net`, `Random`",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "sql",
+      "category": "Databases",
+      "purpose": "one interface for SQL databases, on `bsqlite` or `pg`",
+      "authority": "`Clock`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "sql.pg",
+      "category": "Databases",
+      "purpose": "one interface for SQL databases, on `bsqlite` or `pg`",
+      "authority": "`Clock`, `Fs`, `Net`, `Random`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "sql.sqlite",
+      "category": "Databases",
+      "purpose": "one interface for SQL databases, on `bsqlite` or `pg`",
+      "authority": "`Clock`, `Fs`, `Stdio`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "audio",
+      "category": "Graphics, audio and time",
+      "purpose": "sound synthesis, scores and ready-made effects",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "audio.sfx",
+      "category": "Graphics, audio and time",
+      "purpose": "sound synthesis, scores and ready-made effects",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "color",
+      "category": "Graphics, audio and time",
+      "purpose": "color spaces, corrections and `.cube` LUTs",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "ffv1",
+      "category": "Graphics, audio and time",
+      "purpose": "reads and writes FFV1 lossless video frames",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "flac",
+      "category": "Graphics, audio and time",
+      "purpose": "reads and writes FLAC audio",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "gpu",
+      "category": "Graphics, audio and time",
+      "purpose": "building blocks for GPU hosts, with a simulator for tests",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "image",
+      "category": "Graphics, audio and time",
+      "purpose": "decodes, resizes and encodes images, also from C and WebAssembly",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "image.cabi",
+      "category": "Graphics, audio and time",
+      "purpose": "decodes, resizes and encodes images, also from C and WebAssembly",
+      "authority": "`ffi`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "materials",
+      "category": "Graphics, audio and time",
+      "purpose": "twenty OpenPBR materials and procedural surfaces",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "motion",
+      "category": "Graphics, audio and time",
+      "purpose": "springs, easing curves and sequences",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "noise",
+      "category": "Graphics, audio and time",
+      "purpose": "seeded procedural noise",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "shader",
+      "category": "Graphics, audio and time",
+      "purpose": "WGSL fragment shaders that also run on the CPU",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "svg",
+      "category": "Graphics, audio and time",
+      "purpose": "parses SVG and draws it on the CPU",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "time",
+      "category": "Graphics, audio and time",
+      "purpose": "time zones",
+      "authority": "`Fs`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "timeline",
+      "category": "Graphics, audio and time",
+      "purpose": "frame and shutter timing for video",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "pty",
+      "category": "Interfaces",
+      "purpose": "starts programs in a pseudo-terminal",
+      "authority": "`ffi`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "terminal",
+      "category": "Interfaces",
+      "purpose": "terminal screens, input decoding and drawing, under `tui`",
+      "authority": "`Env`, `ffi`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "tui",
+      "category": "Interfaces",
+      "purpose": "full-screen and inline terminal apps",
+      "authority": "`Env`, `ffi`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "ui",
+      "category": "Interfaces",
+      "purpose": "native windows on macOS, Linux and Windows, plus iOS, Android and the web",
+      "authority": "`ffi`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "ui.android",
+      "category": "Interfaces",
+      "purpose": "the Android and browser hosts",
+      "authority": "`ffi` (via dep)",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "ui.app",
+      "category": "Interfaces",
+      "purpose": "runs a desktop `ui` app",
+      "authority": "`ffi` (via dep)",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "ui.authority",
+      "category": "Interfaces",
+      "purpose": "the parts `ui` and `tui` are built from",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "ui.desktop",
+      "category": "Interfaces",
+      "purpose": "file dialogs, links, dock badges and notifications on macOS; dialogs and links on Windows",
+      "authority": "`ffi`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "ui.doc",
+      "category": "Interfaces",
+      "purpose": "the parts `ui` and `tui` are built from",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "ui.handoff",
+      "category": "Interfaces",
+      "purpose": "the parts `ui` and `tui` are built from",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "ui.render_plan",
+      "category": "Interfaces",
+      "purpose": "the parts `ui` and `tui` are built from",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "ui.terminal",
+      "category": "Interfaces",
+      "purpose": "a terminal pane for `ui`",
+      "authority": "`Clock`, `Fs`, `Net`, `Process`, `Random`, `Scheduler`, `ffi`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "ui.tokens",
+      "category": "Interfaces",
+      "purpose": "the parts `ui` and `tui` are built from",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "ui.web",
+      "category": "Interfaces",
+      "purpose": "the Android and browser hosts",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "vt",
+      "category": "Interfaces",
+      "purpose": "a terminal emulator without a window",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "grpc",
+      "category": "Networking",
+      "purpose": "gRPC clients and servers",
+      "authority": "`Clock`, `Fs`, `Net`, `Process`, `Random`, `Scheduler`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "http",
+      "category": "Networking",
+      "purpose": "HTTP/1.1 and HTTP/2 clients/servers, routing, OpenAPI, SSE and WebSockets",
+      "authority": "`Clock`, `Fs`, `Net`, `Process`, `Random`, `Scheduler`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "http.h3",
+      "category": "Networking",
+      "purpose": "HTTP/3 over `quic`",
+      "authority": "`Clock`, `Fs`, `Net`, `Process`, `Random`, `Scheduler`, `ffi` (via dep)",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "http.tls",
+      "category": "Networking",
+      "purpose": "HTTPS for `http` clients",
+      "authority": "`Clock`, `Fs`, `Net`, `Process`, `Random`, `Scheduler`",
+      "is_early": 0,
+      "is_unaudited": 1
+    },
+    {
+      "name": "jsonrpc",
+      "category": "Networking",
+      "purpose": "JSON-RPC 2.0 messages, clients and servers",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "jwt",
+      "category": "Networking",
+      "purpose": "signs and verifies JSON Web Tokens",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 1
+    },
+    {
+      "name": "mcp",
+      "category": "Networking",
+      "purpose": "MCP server and stdio",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "mcp.stdio",
+      "category": "Networking",
+      "purpose": "MCP server and stdio",
+      "authority": "`Stdio`",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "quic",
+      "category": "Networking",
+      "purpose": "QUIC through ngtcp2 and OpenSSL",
+      "authority": "`Clock`, `Fs`, `Net`, `ffi`",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "tls",
+      "category": "Networking",
+      "purpose": "TLS 1.3 and certificate checks; only `tls.io` uses sockets",
+      "authority": "`Fs`",
+      "is_early": 0,
+      "is_unaudited": 1
+    },
+    {
+      "name": "tls.io",
+      "category": "Networking",
+      "purpose": "TLS 1.3 and certificate checks; only `tls.io` uses sockets",
+      "authority": "`Fs`, `Net`",
+      "is_early": 0,
+      "is_unaudited": 1
+    },
+    {
+      "name": "abi",
+      "category": "Systems and testing",
+      "purpose": "C, Metal, WGSL and HLSL headers from Blood structs",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "binfmt",
+      "category": "Systems and testing",
+      "purpose": "ELF, Mach-O, PE, archives and DWARF line tables",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "blood_core",
+      "category": "Systems and testing",
+      "purpose": "shared types for assets, snapshots and caches",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "git",
+      "category": "Systems and testing",
+      "purpose": "reads a local Git repository: index, objects, refs, history, diffs and status",
+      "authority": "`Env`, `Fs`",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "git.config",
+      "category": "Systems and testing",
+      "purpose": "lexes Git config bytes",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "jni",
+      "category": "Systems and testing",
+      "purpose": "Java Native Interface bindings",
+      "authority": "`ffi`",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "log",
+      "category": "Systems and testing",
+      "purpose": "where `std.Log` output goes: stderr, files or memory",
+      "authority": "`Clock`, `Env`, `Fs`, `Stdio`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "lua",
+      "category": "Systems and testing",
+      "purpose": "sandboxed Lua 5.1 interpreter",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "metrics",
+      "category": "Systems and testing",
+      "purpose": "Prometheus counters, gauges and histograms",
+      "authority": "pure",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "objc",
+      "category": "Systems and testing",
+      "purpose": "Objective-C interop",
+      "authority": "`ffi`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "otel",
+      "category": "Systems and testing",
+      "purpose": "OpenTelemetry tracing and codecs",
+      "authority": "`Clock`, `Env`, `Random`",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "otel.grpc",
+      "category": "Systems and testing",
+      "purpose": "OTLP/gRPC export for traces, metrics and logs",
+      "authority": "`Clock`, `Env`, `Fs`, `Net`, `Process`, `Random`, `Scheduler`",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "otel.http",
+      "category": "Systems and testing",
+      "purpose": "OTLP/HTTP export and `std.Log` sink",
+      "authority": "`Clock`, `Env`, `Fs`, `Net`, `Process`, `Random`, `Scheduler`, `Stdio`",
+      "is_early": 1,
+      "is_unaudited": 0
+    },
+    {
+      "name": "verify",
+      "category": "Systems and testing",
+      "purpose": "property tests, model checking and simulation",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "walk",
+      "category": "Systems and testing",
+      "purpose": "walks directories, following `.gitignore`",
+      "authority": "`Env`, `Fs`, `ffi`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "watch",
+      "category": "Systems and testing",
+      "purpose": "watches a directory tree for changes, also from C",
+      "authority": "`Clock`, `Env`, `Fs`, `ffi`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "watch.cabi",
+      "category": "Systems and testing",
+      "purpose": "watches a directory tree for changes, also from C",
+      "authority": "`Clock`, `Env`, `Fs`, `ffi`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "ansi",
+      "category": "Text and search",
+      "purpose": "finds terminal control sequences in text",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "diff",
+      "category": "Text and search",
+      "purpose": "diffs, patches and three-way merges",
+      "authority": "`ffi`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "fuzzy",
+      "category": "Text and search",
+      "purpose": "scored fuzzy matching for pickers",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "grammar",
+      "category": "Text and search",
+      "purpose": "constrains model output to a JSON Schema, regex or EBNF grammar",
+      "authority": "`ffi`",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "regex",
+      "category": "Text and search",
+      "purpose": "regular expressions",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "syntax",
+      "category": "Text and search",
+      "purpose": "a fast lexer for highlighting ten languages",
+      "authority": "pure",
+      "is_early": 0,
+      "is_unaudited": 0
+    },
+    {
+      "name": "tree_sitter",
+      "category": "Text and search",
+      "purpose": "runs Tree-sitter grammars, with incremental edits",
+      "authority": "`Random`",
+      "is_early": 0,
+      "is_unaudited": 0
+    }
+  ],
+  "papers": [
+    {
+      "id": 1,
+      "pillar": "Mutable Value Semantics",
+      "authors": "Racordon, D., Shabalin, D., Zheng, D., Abrahams, D., & Saeta, B.",
+      "year": 2022,
+      "title": "Implementation Strategies for Mutable Value Semantics",
+      "venue": "Journal of Object Technology (JOT) 21(2): 2:1-11",
+      "doi": "10.5381/jot.2022.21.2.a2"
+    },
+    {
+      "id": 2,
+      "pillar": "Second-Class Closures & Borrows",
+      "authors": "Osvald, L., Essertel, G., Wu, X., Alayon, L. I. G., & Rompf, T.",
+      "year": 2016,
+      "title": "Gentrification Gone Too Far? Affordable 2nd-Class Values for Fun and (Co-)Effect",
+      "venue": "OOPSLA 2016",
+      "doi": null
+    },
+    {
+      "id": 3,
+      "pillar": "Linear Types",
+      "authors": "Wadler, P.",
+      "year": 1990,
+      "title": "Linear Types Can Change the World!",
+      "venue": "IFIP TC 2 Working Conference on Programming Concepts and Methods",
+      "doi": null
+    },
+    {
+      "id": 4,
+      "pillar": "Algebraic Effects & Handlers",
+      "authors": "Plotkin, G., & Pretnar, M.",
+      "year": 2009,
+      "title": "Handlers of Algebraic Effects",
+      "venue": "ESOP 2009 (expanded LMCS 2013)",
+      "doi": null
+    },
+    {
+      "id": 5,
+      "pillar": "Row-Typed Effect Compilation",
+      "authors": "Leijen, D.",
+      "year": 2017,
+      "title": "Type Directed Compilation of Row-Typed Algebraic Effects",
+      "venue": "POPL 2017 (Koka)",
+      "doi": null
+    },
+    {
+      "id": 6,
+      "pillar": "Effects as Capabilities",
+      "authors": "Brachthauser, J. I., Schuster, P., & Ostermann, K.",
+      "year": 2020,
+      "title": "Effects as Capabilities: Effect Handlers and Lightweight Effect Polymorphism",
+      "venue": "OOPSLA 2020 (Effekt)",
+      "doi": null
+    },
+    {
+      "id": 7,
+      "pillar": "Demand-Driven Incremental Computation",
+      "authors": "Hammer, M. A., Khoo, Y. P., Hicks, M., & Foster, J. S.",
+      "year": 2014,
+      "title": "Adapton: Composable, Demand-Driven Incremental Computation",
+      "venue": "PLDI 2014",
+      "doi": null
+    },
+    {
+      "id": 8,
+      "pillar": "Build Systems & Early Cutoff",
+      "authors": "Mokhov, A., Mitchell, N., & Peyton Jones, S.",
+      "year": 2018,
+      "title": "Build Systems a la Carte",
+      "venue": "ICFP 2018",
+      "doi": null
+    },
+    {
+      "id": 9,
+      "pillar": "Property-Based Testing",
+      "authors": "Claessen, K., & Hughes, J.",
+      "year": 2000,
+      "title": "QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs",
+      "venue": "ICFP 2000",
+      "doi": null
+    },
+    {
+      "id": 10,
+      "pillar": "Internal Shrinking (Tape)",
+      "authors": "MacIver, D. R., & Donaldson, A. F.",
+      "year": 2020,
+      "title": "Test-Case Reduction via Test-Case Generation: Insights from the Hypothesis Reducer",
+      "venue": "ECOOP 2020",
+      "doi": null
+    },
+    {
+      "id": 11,
+      "pillar": "Explicit-State Model Checking",
+      "authors": "Holzmann, G. J.",
+      "year": 1997,
+      "title": "The Model Checker SPIN",
+      "venue": "IEEE Transactions on Software Engineering 23(5)",
+      "doi": null
+    },
+    {
+      "id": 12,
+      "pillar": "Linearizability",
+      "authors": "Wing, J. M., & Gong, C.",
+      "year": 1993,
+      "title": "Testing and Verifying Concurrent Objects",
+      "venue": "Journal of Parallel and Distributed Computing 17(1-2)",
+      "doi": null
+    },
+    {
+      "id": 13,
+      "pillar": "Deterministic Simulation Testing",
+      "authors": "Zhou, J., et al.",
+      "year": 2021,
+      "title": "FoundationDB: A Distributed Unbundled Transactional Key Value Store",
+      "venue": "SIGMOD 2021",
+      "doi": null
+    },
+    {
+      "id": 14,
+      "pillar": "Swarm Testing",
+      "authors": "Groce, A., Zhang, C., Eide, E., Chen, Y., & Regehr, J.",
+      "year": 2012,
+      "title": "Swarm Testing",
+      "venue": "ISSTA 2012",
+      "doi": null
+    },
+    {
+      "id": 15,
+      "pillar": "Structured Concurrency",
+      "authors": "Smith, N. J.",
+      "year": 2018,
+      "title": "Notes on structured concurrency, or: Go statement considered harmful",
+      "venue": "Technical Note / Trio Design Essay",
+      "doi": null
+    }
+  ],
+  "mastery_modules": [
+    {
+      "module_num": 1,
+      "week": 1,
+      "title": "Environment Setup, CLI & The Inner Loop"
+    },
+    {
+      "module_num": 2,
+      "week": 1,
+      "title": "Syntax, Namespaces, Types & Control Flow"
+    },
+    {
+      "module_num": 3,
+      "week": 2,
+      "title": "The 16 Ownership Rules & Zero-Lifetime Thinking"
+    },
+    {
+      "module_num": 4,
+      "week": 2,
+      "title": "Linear Types, defer/errdefer & Zero-Allocation Hot Paths"
+    },
+    {
+      "module_num": 5,
+      "week": 3,
+      "title": "service, layer, bundle, needs, fails & provide"
+    },
+    {
+      "module_num": 6,
+      "week": 3,
+      "title": "Idiomatic CLIs, JSON & Diagnostics"
+    },
+    {
+      "module_num": 7,
+      "week": 4,
+      "title": "Property-Based Testing, Shrinking & Replay Tokens"
+    },
+    {
+      "module_num": 8,
+      "week": 4,
+      "title": "Explicit-State Model Checking, Liveness & Linearizability"
+    },
+    {
+      "module_num": 9,
+      "week": 5,
+      "title": "Structured Concurrency & Deterministic Simulation"
+    },
+    {
+      "module_num": 10,
+      "week": 5,
+      "title": "SQL (bsqlite/sql), HTTP (@derive(http.Api)) & Native/WASM Builds"
+    },
+    {
+      "module_num": 11,
+      "week": 6,
+      "title": "Agent-Orchestrated Engineering With skills/blood/SKILL.md"
+    },
+    {
+      "module_num": 12,
+      "week": 6,
+      "title": "Exploring Blood's Self-Hosting Compiler & Benchmarks"
+    }
+  ]
+}

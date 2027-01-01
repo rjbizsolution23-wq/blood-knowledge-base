@@ -68,6 +68,7 @@ def cmd_verify(catalog: dict, ci: bool = False) -> int:
     groups = [
         ("documents", catalog.get("documents", []), "path"),
         ("assets", catalog.get("assets", []), "path"),
+        ("funnel_site", catalog.get("funnel_site", []), "path"),
         ("agent_skills", catalog.get("agent_skills", []), "path"),
         ("examples", catalog.get("examples", []), "path"),
         ("brain_stack", catalog.get("brain_stack", []), "path"),

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2A3" />
+      <stop offset="40%" stop-color="#D4AF37" />
+      <stop offset="80%" stop-color="#AA7C11" />
+      <stop offset="100%" stop-color="#694C05" />
+    </linearGradient>
+    <linearGradient id="cyanGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A5F3FC" />
+      <stop offset="50%" stop-color="#4FD1E0" />
+      <stop offset="100%" stop-color="#0891B2" />
+    </linearGradient>
+    <radialGradient id="voidBg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#141822" />
+      <stop offset="70%" stop-color="#0A0C10" />
+      <stop offset="100%" stop-color="#040507" />
+    </radialGradient>
+    <filter id="goldBloom" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background Medallion -->
+  <circle cx="250" cy="250" r="236" fill="url(#voidBg)" stroke="url(#goldGrad)" stroke-width="8" />
+  <circle cx="250" cy="250" r="222" fill="none" stroke="url(#cyanGlow)" stroke-width="2" stroke-dasharray="8 6" opacity="0.8" />
+
+  <!-- Outer Orbit Rings -->
+  <circle cx="250" cy="250" r="195" fill="none" stroke="url(#goldGrad)" stroke-width="3" opacity="0.6" />
+
+  <!-- Geometric Diamond Embellishments -->
+  <polygon points="250,22 258,35 250,48 242,35" fill="url(#goldGrad)" />
+  <polygon points="250,452 258,465 250,478 242,465" fill="url(#goldGrad)" />
+  <polygon points="22,250 35,258 48,250 35,242" fill="url(#goldGrad)" />
+  <polygon points="452,250 465,258 478,250 465,242" fill="url(#goldGrad)" />
+
+  <!-- Main Monogram Crest: RJ -->
+  <g filter="url(#goldBloom)">
+    <!-- Letter R -->
+    <path d="M 135 140 L 225 140 C 265 140 285 160 285 195 C 285 225 265 242 230 248 L 290 355 L 235 355 L 185 255 L 185 355 L 135 355 Z M 185 180 L 185 215 L 220 215 C 235 215 242 208 242 197 C 242 186 235 180 220 180 Z" fill="url(#goldGrad)" />
+
+    <!-- Letter J interlocking with R -->
+    <path d="M 315 140 L 360 140 L 360 285 C 360 335 330 360 280 360 C 245 360 222 345 210 328 L 240 298 C 248 310 260 320 280 320 C 302 320 315 308 315 285 Z" fill="url(#cyanGlow)" />
+  </g>
+
+  <!-- Typography Arc & Banner -->
+  <text x="250" y="405" text-anchor="middle" font-family="'Cinzel', 'Cinzel Decorative', 'Trajan Pro', 'Georgia', serif" font-size="22" font-weight="bold" fill="url(#goldGrad)" letter-spacing="6">RJ BUSINESS</text>
+  <text x="250" y="430" text-anchor="middle" font-family="'Orbitron', 'Inter', 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#4FD1E0" letter-spacing="9">SOLUTIONS</text>
+</svg>
