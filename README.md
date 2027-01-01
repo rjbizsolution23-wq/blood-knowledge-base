@@ -5,6 +5,7 @@
   <img src="assets/rj_business_solutions_logo.jpg" alt="RJ Business Solutions Logo" width="92" />
   <p><strong>RJ Business Solutions</strong> &bull; <em>Empowering Generational Wealth</em></p>
   <p>
+    <a href="https://doi.org/10.5281/zenodo.25872037"><img src="https://zenodo.org/badge/github/1517254226.svg" alt="DOI 10.5281/zenodo.25872037" /></a>
     <a href="https://github.com/rjbizsolution23-wq/blood-knowledge-base/actions/workflows/ci.yml"><img src="https://github.com/rjbizsolution23-wq/blood-knowledge-base/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
     <a href="https://github.com/rjbizsolution23-wq/blood-knowledge-base/stargazers"><img src="https://img.shields.io/github/stars/rjbizsolution23-wq/blood-knowledge-base?style=for-the-badge&color=C5A059&labelColor=071426" alt="GitHub Stars" /></a>
     <a href="https://github.com/rjbizsolution23-wq/blood-knowledge-base/network/members"><img src="https://img.shields.io/github/forks/rjbizsolution23-wq/blood-knowledge-base?style=for-the-badge&color=4FD1E0&labelColor=071426" alt="GitHub Forks" /></a>
